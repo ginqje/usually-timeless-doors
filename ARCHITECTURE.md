@@ -1,6 +1,6 @@
 # Usually Timeless Doors architecture
 
-Stage 0.2 defines where future systems belong and adds a headless test for the Stage 0.1 bootstrap. The paths and scene hierarchy below describe future work. Introduce a folder, component, or resource when an approved stage first needs it.
+The owner approved the Stage 0 foundation. Stage 1.1 adds the shared player and a movement test scene. The remaining paths and the application scene hierarchy describe future work. Introduce a folder, component, or resource when an approved stage first needs it.
 
 ## Project organization
 
@@ -9,8 +9,9 @@ Keep a feature's scenes, attached scripts, and feature-specific resources togeth
 | Path | Responsibility |
 | --- | --- |
 | `scenes/bootstrap/` | Temporary project entry point and launch confirmation. |
+| `scenes/development/` | Development-only scenes for exercising features independently. |
 | `scenes/app/` | Future application root. Mounts the selected mode, owns navigation to and from the menu, and passes settings to the active session. |
-| `scenes/shared/player/` | Reusable player scene. The body owns motion and collision, the camera rig owns view controls, and an interaction component queries nearby targets. |
+| `scenes/shared/player/` | Reusable player scene. The body owns motion and collision, the camera rig owns view orientation, and a future interaction component will query nearby targets. |
 | `scenes/shared/transitions/` | Reusable screen fades and scene-change presentation. |
 | `scenes/shared/audio/` | Reusable sound playback helpers, spatial emitters, and ambience components as needed. |
 | `scenes/ui/` | Main menu, pause screen, and settings UI. Mode-specific text and prompts belong with their modes. |
@@ -38,6 +39,8 @@ App
 
 The application root selects one mode and frees its session on return to the menu. Each session owns its own temporary state and decides which environment or ending comes next. A session can keep the player alive while swapping the environment beneath it. The session requests shared transition presentation through the application root. Doorless Times owns its timed events and its ending, without any dependency on the Timeless Doors graph or progression state.
 
+The Stage 1.1 player uses a `CharacterBody3D` with a capsule and child camera rig. Physics ticks sample Godot's movement actions and resolve acceleration, braking, gravity, and collisions. The rig applies mouse rotation as input arrives. Godot interpolates the body position between physics ticks and the rig inherits that position while applying its own rotation directly. This keeps movement aligned with physics and avoids adding smoothing delay to mouse look. [Godot interpolation guide](https://docs.godotengine.org/en/4.7/tutorials/physics/interpolation/advanced_physics_interpolation.html)
+
 Use ordinary scenes and nodes for objects with a lifetime or behavior, and Godot resources for editable definitions and defaults. The session owns mutable visit history and progression. Connect local signals at the scene that owns both sides, and pass specific references or values when creating a node. A door can report an interaction without knowing which session, room, or ending responds. The first-person controller can report a target without knowing what that target does. Compose these pieces with the scene tree. An autoload needs a demonstrated lifetime requirement beyond that of the application root.
 
 For future audio, let environment scenes own spatial emitters and ambience settings. Keep mix controls shared at the application level when the scheduled audio work starts. Supply music through its own bus and integration points at the scheduled stages. The owner supplies all tracks.
@@ -62,6 +65,6 @@ Keep Compatibility as the baseline for lightweight, retro low-poly visuals. Use 
 
 ## Open decisions and current limits
 
-The bootstrap is the only game scene today. The architecture, routing rules and scene hierarchy are implementation plans for later approved stages. Stage 0.2 has no platform exports or renderer performance measurements.
+The bootstrap remains the default startup scene. The standalone development scene exercises player movement. The application hierarchy and routing rules describe later approved stages. Platform exports and renderer performance measurements remain open.
 
 Environment count and exact designs, real-time portal rendering, save systems, puzzle mechanics, distribution pricing, and project licensing remain open. Candidate weighting, the exact progression gates, what visit history survives the normal loop, and whether any environment state persists across revisits will be decided when the relevant systems and approved environments can be tested.

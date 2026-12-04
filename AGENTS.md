@@ -28,4 +28,4 @@
 
 ## Git
 
-- Work on `utd-stage-0` during Stage 0. Preserve existing work, review the staged diff, and use focused, descriptive commits that identify the stage. Push normally and verify the remote branch when publishing a stage. Do not force-push or automatically merge into `main`.
+- Use the branch for the active stage. `main` starts from the owner-approved Stage 0 foundation, `utd-stage-0` records that work, and `utd-stage-1` is the development branch for Stage 1. Preserve existing work, review the staged diff, and use focused, descriptive commits that identify the stage. Push normally and verify the remote branch when publishing a stage. Do not force-push or automatically merge into `main`.

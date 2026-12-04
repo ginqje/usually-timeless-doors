@@ -1,0 +1,108 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/shared/player/player.tscn" id="1_player"]
+
+[sub_resource type="Environment" id="Environment_test"]
+background_mode = 1
+background_color = Color(0.15, 0.19, 0.23, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.88, 0.93, 1, 1)
+ambient_light_energy = 0.65
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.27, 0.31, 0.33, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wall"]
+albedo_color = Color(0.60, 0.67, 0.70, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_corridor"]
+albedo_color = Color(0.29, 0.48, 0.53, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_obstacle"]
+albedo_color = Color(0.75, 0.49, 0.27, 1)
+
+[node name="MovementTest" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_test")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.96, -0.45, 0)
+light_energy = 0.9
+shadow_enabled = true
+
+[node name="Layout" type="Node3D" parent="."]
+
+[node name="Floor" type="CSGBox3D" parent="Layout"]
+position = Vector3(0, -0.1, 0)
+use_collision = true
+size = Vector3(24.4, 0.2, 28.4)
+material = SubResource("StandardMaterial3D_floor")
+
+[node name="NorthWall" type="CSGBox3D" parent="Layout"]
+position = Vector3(0, 1.4, -14)
+use_collision = true
+size = Vector3(24.4, 2.8, 0.4)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="SouthWall" type="CSGBox3D" parent="Layout"]
+position = Vector3(0, 1.4, 14)
+use_collision = true
+size = Vector3(24.4, 2.8, 0.4)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="WestWall" type="CSGBox3D" parent="Layout"]
+position = Vector3(-12, 1.4, 0)
+use_collision = true
+size = Vector3(0.4, 2.8, 28)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="EastWall" type="CSGBox3D" parent="Layout"]
+position = Vector3(12, 1.4, 0)
+use_collision = true
+size = Vector3(0.4, 2.8, 28)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="CorridorLeft" type="CSGBox3D" parent="Layout"]
+position = Vector3(-1.7, 1.25, -6)
+use_collision = true
+size = Vector3(0.35, 2.5, 9)
+material = SubResource("StandardMaterial3D_corridor")
+
+[node name="CorridorRight" type="CSGBox3D" parent="Layout"]
+position = Vector3(1.7, 1.25, -6)
+use_collision = true
+size = Vector3(0.35, 2.5, 9)
+material = SubResource("StandardMaterial3D_corridor")
+
+[node name="LowBlock" type="CSGBox3D" parent="Layout"]
+position = Vector3(-3.8, 0.45, 4)
+use_collision = true
+size = Vector3(1.8, 0.9, 1.8)
+material = SubResource("StandardMaterial3D_obstacle")
+
+[node name="TurnedBlock" type="CSGBox3D" parent="Layout"]
+position = Vector3(4.6, 0.75, 1.2)
+rotation = Vector3(0, 0.4, 0)
+use_collision = true
+size = Vector3(2.2, 1.5, 1.25)
+material = SubResource("StandardMaterial3D_obstacle")
+
+[node name="TallBlock" type="CSGBox3D" parent="Layout"]
+position = Vector3(-4.5, 1.2, -10.75)
+use_collision = true
+size = Vector3(1.3, 2.4, 1.3)
+material = SubResource("StandardMaterial3D_obstacle")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector3(0, 0.35, 8)
+
+[node name="TestOverlay" type="CanvasLayer" parent="."]
+
+[node name="Instructions" type="Label" parent="TestOverlay"]
+offset_left = 16.0
+offset_top = 12.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.08, 0.1, 0.12, 1)
+theme_override_constants/outline_size = 5
+text = "Movement test — development only\nWASD to move · Mouse to look\nEsc releases the pointer · Left-click to recapture"
