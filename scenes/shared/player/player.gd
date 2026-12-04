@@ -14,12 +14,14 @@ const PITCH_LIMIT := deg_to_rad(89.0)
 
 @onready var _camera_rig: Node3D = $CameraRig
 @onready var _camera: Camera3D = $CameraRig/Camera3D
+@onready var _interaction_ray: InteractionRay = $CameraRig/Camera3D/InteractionRay
 
 
 func _ready() -> void:
 	_camera.fov = camera_fov
+	_interaction_ray.add_exception(self)
 	get_window().focus_exited.connect(_release_mouse)
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	_capture_mouse()
 
 
 func _exit_tree() -> void:
@@ -35,7 +37,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			return
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		_capture_mouse()
 	else:
 		return
 	get_viewport().set_input_as_handled()
@@ -55,6 +57,7 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	move_and_slide()
+	_interaction_ray.set_gameplay_input_available(Input.mouse_mode == Input.MOUSE_MODE_CAPTURED)
 
 
 func _apply_mouse_look(mouse_delta: Vector2) -> void:
@@ -67,5 +70,11 @@ func _apply_mouse_look(mouse_delta: Vector2) -> void:
 	)
 
 
+func _capture_mouse() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	_interaction_ray.set_gameplay_input_available(Input.mouse_mode == Input.MOUSE_MODE_CAPTURED)
+
+
 func _release_mouse() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_interaction_ray.set_gameplay_input_available(false)

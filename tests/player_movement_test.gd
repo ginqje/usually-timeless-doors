@@ -21,8 +21,9 @@ func _run() -> void:
 
 	_check_camera(player)
 	await _check_movement(player)
+	await _check_corner_and_camera(player)
 	if _failures == 0:
-		print("PASS: Player setup, WASD, mouse look limits, acceleration, braking, floor and wall.")
+		print("PASS: Player setup, movement, floor, wall sliding, corner and camera clearance.")
 	quit(0 if _failures == 0 else 1)
 
 
@@ -106,6 +107,39 @@ func _check_movement(player: PLAYER_SCRIPT) -> void:
 		"The south wall stops the player capsule."
 	)
 	_set_key(KEY_S, false)
+
+
+func _check_corner_and_camera(player: PLAYER_SCRIPT) -> void:
+	player.camera_fov = 75.0
+	player.position = Vector3(11.25, 0.05, 10.0)
+	player.velocity = Vector3.ZERO
+	player.reset_physics_interpolation()
+	_set_key(KEY_D, true)
+	_set_key(KEY_S, true)
+	await _wait_physics_ticks(42)
+	_expect(
+		player.is_on_wall() and player.position.x < 11.5 and player.position.z > 11.35,
+		"The player slides along the east wall while pressing diagonally into it."
+	)
+	await _wait_physics_ticks(60)
+	_expect(
+		player.is_on_floor() and player.position.x > 11.4 and player.position.x < 11.5
+		and player.position.z > 13.4 and player.position.z < 13.5,
+		"The two walls stop the capsule in the corner while it stays grounded."
+	)
+	_set_key(KEY_D, false)
+	_set_key(KEY_S, false)
+
+	var rig := player.get_node("CameraRig") as Node3D
+	rig.rotation_degrees = Vector3(0.0, -135.0, 0.0)
+	var camera := rig.get_node("Camera3D") as Camera3D
+	var view_size := player.get_viewport().get_visible_rect().size
+	for point in [Vector2.ZERO, Vector2(view_size.x, 0.0), view_size, Vector2(0.0, view_size.y)]:
+		var near_corner := camera.project_position(point, camera.near)
+		_expect(
+			near_corner.x < 11.8 and near_corner.z < 13.8,
+			"The camera near plane stays on the playable side of the corner walls."
+		)
 
 
 func _set_key(key: Key, pressed: bool) -> void:

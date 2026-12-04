@@ -1,6 +1,6 @@
 # Usually Timeless Doors architecture
 
-The owner approved the Stage 0 foundation. Stage 1.1 adds the shared player and a movement test scene. The remaining paths and the application scene hierarchy describe future work. Introduce a folder, component, or resource when an approved stage first needs it.
+The owner approved the Stage 0 foundation and Stage 1.1 movement. Stage 1.2 adds a shared interaction component and an isolated test scene. Introduce future components when an approved stage first needs them.
 
 ## Project organization
 
@@ -11,10 +11,10 @@ Keep a feature's scenes, attached scripts, and feature-specific resources togeth
 | `scenes/bootstrap/` | Temporary project entry point and launch confirmation. |
 | `scenes/development/` | Development-only scenes for exercising features independently. |
 | `scenes/app/` | Future application root. Mounts the selected mode, owns navigation to and from the menu, and passes settings to the active session. |
-| `scenes/shared/player/` | Reusable player scene. The body owns motion and collision, the camera rig owns view orientation, and a future interaction component will query nearby targets. |
+| `scenes/shared/player/` | Reusable player scene. The body owns motion and collision, the camera rig owns view orientation, and the camera's ray queries nearby targets. |
 | `scenes/shared/transitions/` | Reusable screen fades and scene-change presentation. |
 | `scenes/shared/audio/` | Reusable sound playback helpers, spatial emitters, and ambience components as needed. |
-| `scenes/ui/` | Main menu, pause screen, and settings UI. Mode-specific text and prompts belong with their modes. |
+| `scenes/ui/` | Reusable interaction indicator and future main menu, pause screen, and settings UI. Mode-specific text and prompts belong with their modes. |
 | `scenes/timeless_doors/` | Primary session, environment scenes, door appearance and destination rules, progression, and endings. |
 | `scenes/doorless_times/` | Separate session, house scene, scripted visitors and escalation, collapse, and ending. |
 | `resources/settings/` | Shared defaults for audio, graphics, mouse sensitivity, and field of view. Use Godot's input actions for control bindings and `user://` for local preferences when persistence is implemented. |
@@ -30,8 +30,9 @@ App
 │       ├── WorldHost
 │       │   └── ActiveEnvironment
 │       └── Player
-│           ├── CameraRig
-│           └── Interaction
+│           └── CameraRig
+│               └── Camera3D
+│                   └── InteractionRay
 └── UILayer
     ├── Menu or Pause UI
     └── TransitionOverlay
@@ -41,9 +42,19 @@ The application root selects one mode and frees its session on return to the men
 
 The Stage 1.1 player uses a `CharacterBody3D` with a capsule and child camera rig. Physics ticks sample Godot's movement actions and resolve acceleration, braking, gravity, and collisions. The rig applies mouse rotation as input arrives. Godot interpolates the body position between physics ticks and the rig inherits that position while applying its own rotation directly. This keeps movement aligned with physics and avoids adding smoothing delay to mouse look. [Godot interpolation guide](https://docs.godotengine.org/en/4.7/tutorials/physics/interpolation/advanced_physics_interpolation.html)
 
-Use ordinary scenes and nodes for objects with a lifetime or behavior, and Godot resources for editable definitions and defaults. The session owns mutable visit history and progression. Connect local signals at the scene that owns both sides, and pass specific references or values when creating a node. A door can report an interaction without knowing which session, room, or ending responds. The first-person controller can report a target without knowing what that target does. Compose these pieces with the scene tree. An autoload needs a demonstrated lifetime requirement beyond that of the application root.
+Stage 1.2 validates the existing capsule, ground contact, wall sliding, and camera near-plane clearance against the test geometry. The approved movement and camera values carry forward.
+
+Use ordinary scenes and nodes for objects with a lifetime or behavior, and Godot resources for editable definitions and defaults. The session owns mutable visit history and progression. Connect local signals at the scene that owns both sides, and pass specific references or values when creating a node. Compose these pieces with the scene tree. An autoload needs a demonstrated lifetime requirement beyond that of the application root.
 
 For future audio, let environment scenes own spatial emitters and ambience settings. Keep mix controls shared at the application level when the scheduled audio work starts. Supply music through its own bus and integration points at the scheduled stages. The owner supplies all tracks.
+
+## Interaction
+
+The camera's `InteractionRay` samples the first hit each physics tick, up to the exported 2.5 m default measured from the camera to the hit surface. The player capsule is excluded. Layer 1 is the default solid geometry layer and layer 2 can hold dedicated interaction colliders. Any first hit blocks objects behind it, including hits on disabled interactables. Include any other blocking geometry layers in the ray mask when authoring a scene. [Godot RayCast3D](https://docs.godotengine.org/en/4.7/classes/class_raycast3d.html)
+
+Attach an `Interactable` child named `Interactable` to the relevant physics body or area, set its label and availability, and connect its `interacted` signal to that object's own behavior. The ray rechecks eligibility on the physics tick when it consumes an InputMap press, skips key echoes, and clears the target and any queued presses when gameplay input is disabled. The player supplies that input state from mouse capture. Future menus can release capture to suppress interaction.
+
+The separate indicator scene listens to the ray's `prompt_changed` signal and reads its displayed keyboard binding from InputMap. The test scene wires the signal directly. Future game scenes can choose their own presentation and refresh the prompt when applying new bindings. InputMap actions also support future movement customization. Stage 7.3 will own persistence and expose only display capabilities supported on the current platform.
 
 ## Future Timeless Doors routing
 
@@ -65,6 +76,6 @@ Keep Compatibility as the baseline for lightweight, retro low-poly visuals. Use 
 
 ## Open decisions and current limits
 
-The bootstrap remains the default startup scene. The standalone development scene exercises player movement. The application hierarchy and routing rules describe later approved stages. Platform exports and renderer performance measurements remain open.
+The bootstrap remains the default startup scene. The standalone movement and interaction scenes use temporary development geometry and UI. The artistic prototype is scheduled for Stage 2.1. Platform exports and renderer performance measurements remain open.
 
 Environment count and exact designs, real-time portal rendering, save systems, puzzle mechanics, distribution pricing, and project licensing remain open. Candidate weighting, the exact progression gates, what visit history survives the normal loop, and whether any environment state persists across revisits will be decided when the relevant systems and approved environments can be tested.

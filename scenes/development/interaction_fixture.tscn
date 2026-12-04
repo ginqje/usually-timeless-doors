@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/development/interaction_fixture.gd" id="1_fixture"]
+[ext_resource type="Script" path="res://scenes/shared/player/interactable.gd" id="2_interactable"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_fixture"]
+size = Vector3(0.7, 0.7, 0.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fixture"]
+size = Vector3(0.7, 0.7, 0.7)
+
+[node name="InteractionFixture" type="StaticBody3D"]
+script = ExtResource("1_fixture")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_fixture")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_fixture")
+
+[node name="Label3D" type="Label3D" parent="."]
+position = Vector3(0, 0.58, 0)
+billboard = 1
+font_size = 38
+pixel_size = 0.006
+
+[node name="Interactable" type="Node" parent="."]
+script = ExtResource("2_interactable")

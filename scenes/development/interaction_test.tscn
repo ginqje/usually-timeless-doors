@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/shared/player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/development/interaction_fixture.tscn" id="2_fixture"]
+[ext_resource type="PackedScene" path="res://scenes/ui/interaction_indicator.tscn" id="3_indicator"]
+
+[sub_resource type="Environment" id="Environment_test"]
+background_mode = 1
+background_color = Color(0.15, 0.19, 0.23, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.88, 0.93, 1, 1)
+ambient_light_energy = 0.65
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.27, 0.31, 0.33, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wall"]
+albedo_color = Color(0.46, 0.57, 0.60, 1)
+
+[node name="InteractionTest" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_test")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.96, -0.45, 0)
+light_energy = 0.9
+shadow_enabled = true
+
+[node name="Layout" type="Node3D" parent="."]
+
+[node name="Floor" type="CSGBox3D" parent="Layout"]
+position = Vector3(0, -0.1, 0)
+use_collision = true
+size = Vector3(22, 0.2, 22)
+material = SubResource("StandardMaterial3D_floor")
+
+[node name="Obstruction" type="CSGBox3D" parent="Layout"]
+position = Vector3(4.5, 0.965, 1.25)
+use_collision = true
+size = Vector3(1.3, 1.93, 0.2)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="PassageLeft" type="CSGBox3D" parent="Layout"]
+position = Vector3(-0.58, 1.2, -5.5)
+use_collision = true
+size = Vector3(0.2, 2.4, 4)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="PassageRight" type="CSGBox3D" parent="Layout"]
+position = Vector3(0.58, 1.2, -5.5)
+use_collision = true
+size = Vector3(0.2, 2.4, 4)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="ColorBlock" parent="." instance=ExtResource("2_fixture")]
+position = Vector3(-4.5, 1.52, 0)
+
+[node name="StateBlock" parent="." instance=ExtResource("2_fixture")]
+position = Vector3(-1.5, 1.52, 0)
+fixture_label = "STATE"
+interaction_label = "Toggle state"
+show_toggle_state = true
+
+[node name="DisabledBlock" parent="." instance=ExtResource("2_fixture")]
+position = Vector3(1.5, 1.52, 0)
+fixture_label = "DISABLED"
+interaction_label = "Test disabled object"
+starts_enabled = false
+
+[node name="ObstructedBlock" parent="." instance=ExtResource("2_fixture")]
+position = Vector3(4.5, 1.52, 0)
+fixture_label = "BEHIND WALL"
+interaction_label = "Change hidden block color"
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector3(0, 0.08, 5)
+
+[node name="InteractionIndicator" parent="." instance=ExtResource("3_indicator")]
+
+[node name="Instructions" type="Label" parent="InteractionIndicator"]
+offset_left = 16.0
+offset_top = 12.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.08, 0.1, 0.12, 1)
+theme_override_constants/outline_size = 5
+text = "Interaction test — development only\nWASD to move · Aim at a block and press E\nTry it from far away, across a wall, and with the pointer released"
+
+[connection signal="prompt_changed" from="Player/CameraRig/Camera3D/InteractionRay" to="InteractionIndicator" method="set_prompt"]

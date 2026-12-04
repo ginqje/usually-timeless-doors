@@ -9,13 +9,14 @@ Work proceeds in order. Each new stage requires explicit project owner approval.
 
 ## Stage 1 — Player foundation
 
-- 1.1: First-person movement. Implemented and pending owner playtesting and approval.
-- 1.2: Camera, collisions, and interactions. Pending explicit project owner approval to begin.
-- 1.3: Basic retro rendering infrastructure.
+- 1.1: First-person movement. Implemented, manually tested, and approved by the project owner.
+- 1.2: Camera, collisions, and interactions. Implemented and pending owner playtesting and approval.
+- 1.3: Basic retro rendering infrastructure. Pending explicit project owner approval to begin.
+- 1.4: Advanced movement. Confirmed exploration sprint without stamina and support for customizable movement controls. Jumping and crouching require explicit approval. Pending explicit project owner approval to begin.
 
 ## Stage 2 — Visual identity
 
-- 2.1: Low-poly visual style prototype.
+- 2.1: Artistic visual prototype for the minimalist retro low-poly, surreal, psychedelic, and colorful direction.
 - 2.2: Opening wooden room.
 - 2.3: Memory question and impossible YES selection.
 
@@ -54,6 +55,10 @@ Work proceeds in order. Each new stage requires explicit project owner approval.
 - 7.1: Main menu.
 - 7.2: Reverse/swap button.
 - 7.3: Settings and pause menu.
+  - Customizable keyboard bindings, mouse sensitivity, and field of view.
+  - Resolution, supported fullscreen, borderless, and windowed modes, and refresh rate selection where the OS and hardware support it. Unsupported display choices must never appear as functional settings.
+  - Independent frame rate limits, VSync, and relevant retro rendering options.
+  - Master, music, and sound effect volume, restore defaults, and persistent local settings storage.
 
 ## Stage 8 — Sound design
 

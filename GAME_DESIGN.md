@@ -16,6 +16,8 @@ Explore surreal, psychedelic spaces outside conventional time and space. Aim for
 
 Use minimalist retro 3D, low-poly geometric architecture, distinct palettes across spaces, impossible architecture, non-Euclidean spatial illusions, and deliberate lighting and composition. Movement and camera controls should feel smooth and responsive. The mood may be unsettling or fascinating without conventional horror being a requirement.
 
+The movement and interaction scenes are temporary development fixtures. The final visual direction remains minimalist retro low-poly, surreal, psychedelic, colorful, and artistically distinctive. Stage 1.3 covers retro rendering infrastructure. Stage 2.1 covers the artistic visual prototype.
+
 ### Opening wooden room
 
 The player awakens inside a strange, old, windowless wooden room with one door. Before the door opens, show “Do you remember anything?” with the answers “YES” and “NO”. The player may attempt to select YES, but the selection always returns to NO and YES can never be confirmed. Confirming NO opens the door. The game leaves the behavior unexplained.
@@ -66,6 +68,12 @@ Development covers non-musical sound design for door opening and closing, creaks
 ## Technical and artistic principles
 
 Keep dependencies minimal, the architecture modular and extensible, and the implementations simple and reliable. Favor lightweight performance, responsive first-person controls, and deliberate art direction over development speed. Support future audio, graphics, mouse sensitivity, and field-of-view settings. Preserve the approved narrative and artistic decisions. Multiplayer, combat, inventory, crafting, and puzzle systems require an explicit request.
+
+### Future movement and settings
+
+Stage 1.4 will add sprinting to support exploration without a stamina system. Jumping and crouching remain optional and require explicit owner approval. Movement controls must support future customization.
+
+Stage 7.3 settings will offer customizable keyboard bindings, mouse sensitivity, field of view, display resolution, supported fullscreen, borderless, and windowed modes, and display refresh rate selection where the OS and hardware allow it. Frame rate limits and VSync have their own controls. Include master, music, and sound effect volume, relevant retro rendering options, and a restore-defaults action. Store preferences locally across launches and surface only supported display choices as functional settings.
 
 ## Optional ideas
 

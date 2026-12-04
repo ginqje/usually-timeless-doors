@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/shared/player/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://scenes/shared/player/interaction_ray.gd" id="2_ray"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
 radius = 0.32
@@ -20,3 +21,11 @@ position = Vector3(0, 1.65, 0)
 [node name="Camera3D" type="Camera3D" parent="CameraRig"]
 keep_aspect = 1
 current = true
+
+[node name="InteractionRay" type="RayCast3D" parent="CameraRig/Camera3D"]
+process_physics_priority = 1
+enabled = false
+collision_mask = 3
+hit_from_inside = true
+collide_with_areas = true
+script = ExtResource("2_ray")
