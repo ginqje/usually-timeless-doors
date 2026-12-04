@@ -1,15 +1,15 @@
 # Usually Timeless Doors roadmap
 
-Work proceeds in order. Each new stage requires explicit project owner approval. Stage 0.1 is the current scope.
+Work proceeds in order. Each new stage requires explicit project owner approval.
 
 ## Stage 0 — Foundation
 
-- 0.1: Repository, Godot project, and foundation documentation.
-- 0.2: Architecture and development standards.
+- 0.1: Repository, Godot project, and foundation documentation. Implemented and approved by the project owner.
+- 0.2: Architecture and development standards. Implemented and pending project owner review.
 
 ## Stage 1 — Player foundation
 
-- 1.1: First-person movement.
+- 1.1: First-person movement. Pending explicit project owner approval to begin.
 - 1.2: Camera, collisions, and interactions.
 - 1.3: Basic retro rendering infrastructure.
 

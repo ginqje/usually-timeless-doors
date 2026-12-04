@@ -1,0 +1,67 @@
+# Usually Timeless Doors architecture
+
+Stage 0.2 defines where future systems belong and adds a headless test for the Stage 0.1 bootstrap. The paths and scene hierarchy below describe future work. Introduce a folder, component, or resource when an approved stage first needs it.
+
+## Project organization
+
+Keep a feature's scenes, attached scripts, and feature-specific resources together. Put reusable assets in the shared asset folders and keep mode-specific assets with their owning feature until a second consumer needs them.
+
+| Path | Responsibility |
+| --- | --- |
+| `scenes/bootstrap/` | Temporary project entry point and launch confirmation. |
+| `scenes/app/` | Future application root. Mounts the selected mode, owns navigation to and from the menu, and passes settings to the active session. |
+| `scenes/shared/player/` | Reusable player scene. The body owns motion and collision, the camera rig owns view controls, and an interaction component queries nearby targets. |
+| `scenes/shared/transitions/` | Reusable screen fades and scene-change presentation. |
+| `scenes/shared/audio/` | Reusable sound playback helpers, spatial emitters, and ambience components as needed. |
+| `scenes/ui/` | Main menu, pause screen, and settings UI. Mode-specific text and prompts belong with their modes. |
+| `scenes/timeless_doors/` | Primary session, environment scenes, door appearance and destination rules, progression, and endings. |
+| `scenes/doorless_times/` | Separate session, house scene, scripted visitors and escalation, collapse, and ending. |
+| `resources/settings/` | Shared defaults for audio, graphics, mouse sensitivity, and field of view. Use Godot's input actions for control bindings and `user://` for local preferences when persistence is implemented. |
+| `assets/` | Reusable materials, shaders, models, textures, and audio. Keep sound effects, ambience, and future owner-supplied music in separate subfolders under `assets/audio/` when assets arrive. |
+| `tests/` | Dependency-free GDScript checks run by Godot in headless mode. |
+
+## Planned scene hierarchy
+
+```text
+App
+├── ModeHost
+│   └── ActiveSession (TimelessDoorsSession or DoorlessTimesSession)
+│       ├── WorldHost
+│       │   └── ActiveEnvironment
+│       └── Player
+│           ├── CameraRig
+│           └── Interaction
+└── UILayer
+    ├── Menu or Pause UI
+    └── TransitionOverlay
+```
+
+The application root selects one mode and frees its session on return to the menu. Each session owns its own temporary state and decides which environment or ending comes next. A session can keep the player alive while swapping the environment beneath it. The session requests shared transition presentation through the application root. Doorless Times owns its timed events and its ending, without any dependency on the Timeless Doors graph or progression state.
+
+Use ordinary scenes and nodes for objects with a lifetime or behavior, and Godot resources for editable definitions and defaults. The session owns mutable visit history and progression. Connect local signals at the scene that owns both sides, and pass specific references or values when creating a node. A door can report an interaction without knowing which session, room, or ending responds. The first-person controller can report a target without knowing what that target does. Compose these pieces with the scene tree. An autoload needs a demonstrated lifetime requirement beyond that of the application root.
+
+For future audio, let environment scenes own spatial emitters and ambience settings. Keep mix controls shared at the application level when the scheduled audio work starts. Supply music through its own bus and integration points at the scheduled stages. The owner supplies all tracks.
+
+## Future Timeless Doors routing
+
+1. Give each environment, exit and arrival point a stable authored ID. A route identifies an environment and a named arrival marker, so a room can have many entry points and exits. Model arrivals and departures independently. Two ordinary doors need no reciprocal connection, and a route may revisit a room through a different marker.
+2. Let the Timeless Doors session resolve a traversal request. Fixed routes declare explicit destinations or ending events. For dynamic routes, filter an authored pool by hidden progression conditions, then choose among eligible destinations with a session-owned random generator. Use recent visits to reduce repetition, while keeping revisits possible. Make empty-pool behavior explicit and cover it with tests so a progression gate cannot strand the player. Supply a known seed in tests to reproduce a route selection.
+3. Keep destination selection separate from the shared transition overlay. A session resolves and verifies the destination scene and arrival marker before replacing the active world. Hold input or reject duplicate requests during the swap, position and orient the player at the marker while covered, and record the visit after successful arrival. On a load or marker failure, keep the current world available, report the error, and restore control. This supports black doorways, invisible teleportation, and spatial illusions with one active environment at a time.
+4. Gate access to the final corridor through the primary session's hidden progression conditions. The ordinary side doors use dynamic routing. The fixed `TO TIME` door starts the normal ending and returns the player to the wooden room and its memory prompt in the same mode. The player can repeat the loop indefinitely.
+5. Give the subtle hidden entrance a fixed route and its own appearance. Give its return door a fixed corridor arrival point at the entrance. Only the separate progression door inside requests the hidden ending, which finishes the primary session and returns to the main menu. Validate that the environment's materials, lighting and post-processing preserve exactly `#FCF434`, `#FFFFFF`, `#9C59D1`, and `#2C2C2C`.
+
+[GAME_DESIGN.md](GAME_DESIGN.md) governs the exact player-facing text, atmosphere, and ending behavior for both modes.
+
+## Testing and performance
+
+Use the installed Godot editor for headless import and script parsing, then start the configured main scene and run the smoke test. The smoke test instantiates the configured scene and checks that its launch label is visible in the scene tree and contains the expected text. It exits with a nonzero status on failure. The repeatable commands are in [README.md](README.md). Headless checks cover load and execution. Verify composition, graphics, controls, and audio in an actual game window when the relevant features exist.
+
+Add deterministic checks alongside future routing, progression, spawn, and lifecycle code. Use small test-only scenes or data when needed and keep test entry points separate from the game startup path. Before an export is approved, test the packaged build on its target OS.
+
+Keep Compatibility as the baseline for lightweight, retro low-poly visuals. Use core Godot 3D features, author geometry and lighting deliberately, and profile representative scenes on Apple Silicon and ordinary desktop hardware before adding costly effects. Godot-native scenes, resources and signals keep the project editable in one toolchain and avoid additional runtime dependencies.
+
+## Open decisions and current limits
+
+The bootstrap is the only game scene today. The architecture, routing rules and scene hierarchy are implementation plans for later approved stages. Stage 0.2 has no platform exports or renderer performance measurements.
+
+Environment count and exact designs, real-time portal rendering, save systems, puzzle mechanics, distribution pricing, and project licensing remain open. Candidate weighting, the exact progression gates, what visit history survives the normal loop, and whether any environment state persists across revisits will be decided when the relevant systems and approved environments can be tested.
