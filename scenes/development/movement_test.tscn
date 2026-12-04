@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/shared/player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/development/development_instructions.tscn" id="2_instructions"]
 
 [sub_resource type="Environment" id="Environment_test"]
 background_mode = 1
@@ -99,10 +100,5 @@ position = Vector3(0, 0.35, 8)
 
 [node name="TestOverlay" type="CanvasLayer" parent="."]
 
-[node name="Instructions" type="Label" parent="TestOverlay"]
-offset_left = 16.0
-offset_top = 12.0
-mouse_filter = 2
-theme_override_colors/font_outline_color = Color(0.08, 0.1, 0.12, 1)
-theme_override_constants/outline_size = 5
+[node name="Instructions" parent="TestOverlay" instance=ExtResource("2_instructions")]
 text = "Movement test — development only\nWASD to move · Mouse to look\nEsc releases the pointer · Left-click to recapture"

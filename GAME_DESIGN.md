@@ -73,7 +73,13 @@ Keep dependencies minimal, the architecture modular and extensible, and the impl
 
 Stage 1.4 will add sprinting to support exploration without a stamina system. Jumping and crouching remain optional and require explicit owner approval. Movement controls must support future customization.
 
+Recovery in Stage 1.4 returns the player to an authored safe respawn point in the current environment with a short, smooth transition. Players request manual recovery with a customizable input action that requires deliberate activation. Leaving safe bounds or falling for an unintended prolonged period triggers automatic recovery. Each environment can configure recovery rules for intentional long falls or unusual spatial mechanics. Recovery preserves progression, door connections, and session state. The game has no conventional death mechanic, health system, or respawn penalty.
+
 Stage 7.3 settings will offer customizable keyboard bindings, mouse sensitivity, field of view, display resolution, supported fullscreen, borderless, and windowed modes, and display refresh rate selection where the OS and hardware allow it. Frame rate limits and VSync have their own controls. Include master, music, and sound effect volume, relevant retro rendering options, and a restore-defaults action. Store preferences locally across launches and surface only supported display choices as functional settings.
+
+### Release
+
+The first release targets macOS, Windows, and Linux. Each supported platform's package must use a custom application icon suited to that platform. Evaluate additional architectures and Steam Deck compatibility later.
 
 ## Optional ideas
 

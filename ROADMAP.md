@@ -10,9 +10,13 @@ Work proceeds in order. Each new stage requires explicit project owner approval.
 ## Stage 1 — Player foundation
 
 - 1.1: First-person movement. Implemented, manually tested, and approved by the project owner.
-- 1.2: Camera, collisions, and interactions. Implemented and pending owner playtesting and approval.
+- 1.2: Camera, collisions, and interactions. Movement, camera, collisions, and interactions manually tested and accepted by the owner. UI readability refinement pending owner verification.
 - 1.3: Basic retro rendering infrastructure. Pending explicit project owner approval to begin.
-- 1.4: Advanced movement. Confirmed exploration sprint without stamina and support for customizable movement controls. Jumping and crouching require explicit approval. Pending explicit project owner approval to begin.
+- 1.4: Advanced movement and recovery. Pending explicit project owner approval to begin.
+  - Exploration sprint without stamina and support for customizable movement controls. Jumping and crouching require explicit approval.
+  - Deliberate manual recovery through a customizable input action and per-environment safe respawn points.
+  - Automatic recovery outside safe bounds or after unintended prolonged falls, with configurable rules for intentional long falls and unusual spatial mechanics.
+  - A short, smooth transition that preserves progression, door connections, and session state. No conventional death, health system, or respawn penalty.
 
 ## Stage 2 — Visual identity
 
@@ -81,6 +85,10 @@ Work proceeds in order. Each new stage requires explicit project owner approval.
 
 ## Stage 11 — Release
 
-- 11.1: macOS, Linux, and Windows exports.
-- 11.2: Independent playtesting.
-- 11.3: Final release and itch.io preparation.
+- 11.1: Platform-specific exports, packaging, and custom application icons for macOS, Windows, and Linux.
+- 11.2: Platform compatibility and independent playtesting.
+- 11.3: GitHub repository presentation, README, release documentation, and download links.
+- 11.4: itch.io page and promotional materials.
+- 11.5: Final v1.0.0 release.
+
+Evaluate additional architectures and Steam Deck compatibility later.

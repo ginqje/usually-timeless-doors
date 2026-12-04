@@ -43,6 +43,8 @@ The rounded capsule fits a person-scale player and leaves clearance in the corri
 
 The interaction distance is **2.5 m** from the camera to the hit surface by default. Select **InteractionRay** under **Player → CameraRig → Camera3D** to inspect the distance. The development prompt displays the interaction action's keyboard binding from InputMap.
 
+To verify readability on Retina, release the pointer with **Esc** and resize the game window from compact to large. Check that the top-left instructions remain in view and the aiming dot stays centered. Click to recapture the pointer, then aim at **COLOR** and check that **[E] Change color** is readable at both sizes. The movement test uses the same instruction style.
+
 ## Command-line validation
 
 Run these commands in Terminal on the development Mac.
@@ -56,12 +58,14 @@ utd_godot=/Applications/Godot.app/Contents/MacOS/Godot
 "$utd_godot" --headless --path . --script res://scenes/shared/player/player.gd --check-only
 "$utd_godot" --headless --path . --script res://tests/player_movement_test.gd --check-only
 "$utd_godot" --headless --path . --script res://tests/player_interaction_test.gd --check-only
+"$utd_godot" --headless --path . --script res://tests/development_ui_layout_test.gd --check-only
 "$utd_godot" --headless --path . --quit-after 5
 "$utd_godot" --headless --path . --scene res://scenes/development/movement_test.tscn --quit-after 30
 "$utd_godot" --headless --path . --scene res://scenes/development/interaction_test.tscn --quit-after 30
 "$utd_godot" --headless --path . --script res://tests/bootstrap_smoke_test.gd
 "$utd_godot" --headless --path . --script res://tests/player_movement_test.gd
 "$utd_godot" --headless --path . --script res://tests/player_interaction_test.gd
+"$utd_godot" --headless --path . --script res://tests/development_ui_layout_test.gd
 git check-ignore -v .godot/editor/project_metadata.cfg
 ```
 
@@ -79,7 +83,7 @@ The project uses Godot's **Compatibility** renderer (`gl_compatibility`). It sup
 - `scenes/development/movement_test.tscn` exercises the player in a simple test layout.
 - `scenes/development/interaction_test.tscn` exercises interaction and a narrow passage.
 - `scenes/ui/interaction_indicator.tscn` provides the temporary aiming dot and contextual prompt.
-- `tests/` contains the headless bootstrap, movement, and interaction checks.
+- `tests/` contains the headless bootstrap, movement, interaction, and development UI layout checks.
 - The root Markdown files hold the architecture, design, roadmap, development standards, and third-party notices.
 
-`main` starts from the approved Stage 0 foundation. Stage 1 work is on `utd-stage-1`. Stage 1.2 is ready for owner playtesting. Stages 1.3 and 1.4 each require explicit project owner approval to begin.
+`main` starts from the approved Stage 0 foundation. Stage 1 work is on `utd-stage-1`. The owner accepted the Stage 1.2 controls and interaction behavior, and the readability refinement is ready for verification. Stages 1.3 and 1.4 each require explicit project owner approval to begin.

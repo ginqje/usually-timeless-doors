@@ -56,6 +56,14 @@ Attach an `Interactable` child named `Interactable` to the relevant physics body
 
 The separate indicator scene listens to the ray's `prompt_changed` signal and reads its displayed keyboard binding from InputMap. The test scene wires the signal directly. Future game scenes can choose their own presentation and refresh the prompt when applying new bindings. InputMap actions also support future movement customization. Stage 7.3 will own persistence and expose only display capabilities supported on the current platform.
 
+Temporary development overlays use window-resolution canvas items with a 1152 × 648 layout reference. Anchors keep the aiming dot centered and give labels room to wrap at different aspect ratios. Godot keeps HiDPI support enabled. Future retro rendering should reduce the 3D render resolution independently so screen-space text stays sharp at the window's output resolution. [Godot multiple-resolution guide](https://docs.godotengine.org/en/4.7/tutorials/rendering/multiple_resolutions.html)
+
+## Future movement and recovery
+
+Stage 1.4 will add sprinting without stamina. Define manual recovery as a separate customizable InputMap action with deliberate activation. Each environment supplies safe respawn points, safe bounds, and rules for detecting unintended prolonged falls. Environment-specific rules can accommodate intentional long falls and unusual spatial mechanics.
+
+The active session owns the recovery operation. It validates a safe destination in the current environment, uses a short, smooth transition to reposition the existing player, and resumes play with the same progression, door connections, and session state. Recovery is a movement safety feature and carries no conventional death, health system, or respawn penalty.
+
 ## Future Timeless Doors routing
 
 1. Give each environment, exit and arrival point a stable authored ID. A route identifies an environment and a named arrival marker, so a room can have many entry points and exits. Model arrivals and departures independently. Two ordinary doors need no reciprocal connection, and a route may revisit a room through a different marker.
@@ -79,3 +87,7 @@ Keep Compatibility as the baseline for lightweight, retro low-poly visuals. Use 
 The bootstrap remains the default startup scene. The standalone movement and interaction scenes use temporary development geometry and UI. The artistic prototype is scheduled for Stage 2.1. Platform exports and renderer performance measurements remain open.
 
 Environment count and exact designs, real-time portal rendering, save systems, puzzle mechanics, distribution pricing, and project licensing remain open. Candidate weighting, the exact progression gates, what visit history survives the normal loop, and whether any environment state persists across revisits will be decided when the relevant systems and approved environments can be tested.
+
+## Future release packaging
+
+Stage 11.1 will configure separate export packages for macOS, Windows, and Linux, each with an appropriate custom application icon. Stage 11.2 covers platform compatibility and independent playtesting. The remaining stages cover GitHub release presentation and downloads, itch.io and promotional materials, and publication of v1.0.0. Additional architectures and Steam Deck compatibility are future evaluations.

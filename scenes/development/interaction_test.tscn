@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" path="res://scenes/shared/player/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/development/interaction_fixture.tscn" id="2_fixture"]
 [ext_resource type="PackedScene" path="res://scenes/ui/interaction_indicator.tscn" id="3_indicator"]
+[ext_resource type="PackedScene" path="res://scenes/development/development_instructions.tscn" id="4_instructions"]
 
 [sub_resource type="Environment" id="Environment_test"]
 background_mode = 1
@@ -78,12 +79,7 @@ position = Vector3(0, 0.08, 5)
 
 [node name="InteractionIndicator" parent="." instance=ExtResource("3_indicator")]
 
-[node name="Instructions" type="Label" parent="InteractionIndicator"]
-offset_left = 16.0
-offset_top = 12.0
-mouse_filter = 2
-theme_override_colors/font_outline_color = Color(0.08, 0.1, 0.12, 1)
-theme_override_constants/outline_size = 5
+[node name="Instructions" parent="InteractionIndicator" instance=ExtResource("4_instructions")]
 text = "Interaction test — development only\nWASD to move · Aim at a block and press E\nTry it from far away, across a wall, and with the pointer released"
 
 [connection signal="prompt_changed" from="Player/CameraRig/Camera3D/InteractionRay" to="InteractionIndicator" method="set_prompt"]
