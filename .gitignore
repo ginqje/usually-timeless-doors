@@ -1,0 +1,10 @@
+# Godot's generated editor and import cache
+/.godot/
+
+# Local export credentials and build output
+/export_credentials.cfg
+/builds/
+
+# Local OS metadata
+.DS_Store
+Thumbs.db
