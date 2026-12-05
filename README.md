@@ -2,7 +2,7 @@
 
 Usually Timeless Doors is an offline, single-player first-person 3D exploration game for macOS, Linux, and Windows. The product contains two independent experiences, **Timeless Doors** and **Doorless Times**. This public repository is for development.
 
-The project opens a temporary launch confirmation screen. Separate movement and interaction test scenes are available in the Godot editor. Both use temporary development geometry and UI. See [ARCHITECTURE.md](ARCHITECTURE.md) for system boundaries, [GAME_DESIGN.md](GAME_DESIGN.md) for the design with ending spoilers, [ROADMAP.md](ROADMAP.md) for stage status, [AGENTS.md](AGENTS.md) for development standards, and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the asset register.
+The project opens a temporary launch confirmation screen. Separate movement, interaction, and rendering test scenes are available in the Godot editor. They use temporary development geometry and UI. See [ARCHITECTURE.md](ARCHITECTURE.md) for system boundaries, [GAME_DESIGN.md](GAME_DESIGN.md) for the design with ending spoilers, [ROADMAP.md](ROADMAP.md) for stage status, [AGENTS.md](AGENTS.md) for development standards, and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the asset register.
 
 ## Open and test on macOS
 
@@ -45,6 +45,19 @@ The interaction distance is **2.5 m** from the camera to the hit surface by defa
 
 To verify readability on Retina, release the pointer with **Esc** and resize the game window from compact to large. Check that the top-left instructions remain in view and the aiming dot stays centered. Click to recapture the pointer, then aim at **COLOR** and check that **[E] Change color** is readable at both sizes. The movement test uses the same instruction style.
 
+## Compare retro rendering
+
+Open `scenes/development/retro_render_test.tscn` in the FileSystem panel and click **Run Current Scene**. The top-left readout shows the world resolution and each effect. Start by looking at the striped slope, the tiled panel and the distant colored columns.
+
+| Key | Development control |
+| --- | --- |
+| **1**, **2**, **3**, **4** | Select 240p, 360p (initial), 480p, or Native. |
+| **Q** | Toggle color quantization (32 levels per channel). |
+| **T** | Toggle ordered dithering. |
+| **G** | Toggle distance fog. |
+
+All three effects start off. Compare **2** and **4** at the same viewing angle, then try each effect alone and in combination. Use **WASD** and the mouse to move and look. Aim at **SAMPLE** and press **E** to change its color. Release the pointer with **Esc**, resize to a different aspect ratio and confirm the dot stays centered and the instructions remain sharp. Left-click to resume. These comparison keys are local to the lab.
+
 ## Command-line validation
 
 Run these commands in Terminal on the development Mac.
@@ -66,14 +79,24 @@ utd_godot=/Applications/Godot.app/Contents/MacOS/Godot
 "$utd_godot" --headless --path . --script res://tests/player_movement_test.gd
 "$utd_godot" --headless --path . --script res://tests/player_interaction_test.gd
 "$utd_godot" --headless --path . --script res://tests/development_ui_layout_test.gd
+"$utd_godot" --headless --path . --scene res://scenes/development/retro_render_test.tscn --quit-after 30
+"$utd_godot" --headless --path . --script res://tests/retro_render_test.gd
 git check-ignore -v .godot/editor/project_metadata.cfg
 ```
 
-These commands import the project, parse the scripts, start all three scenes, and run the automated tests. Each test prints `PASS` on success and exits nonzero on failure. Add `--fixed-fps 30` or `--fixed-fps 144` to the player test command to repeat it at different simulated render rates. The final command confirms that Git ignores Godot's editor cache. On Windows or Linux, use the same Godot arguments with the path to your installed Godot executable. [Godot command-line reference](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html)
+These commands import the project, parse the scripts, start all four scenes, and run the automated tests. Each test prints `PASS` on success and exits nonzero on failure. Add `--fixed-fps 30` or `--fixed-fps 144` to the player test command to repeat it at different simulated render rates. The final command confirms that Git ignores Godot's editor cache. On Windows or Linux, use the same Godot arguments with the path to your installed Godot executable. [Godot command-line reference](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html)
+
+To exercise the actual GPU, run the following in the same terminal. The test opens a window, compares output sizes and interaction behavior, checks the exact four-color result, and saves PNGs for inspection. Keep the game window in focus during the test.
+
+```sh
+utd_captures=$(mktemp -d)
+"$utd_godot" --path . --script res://tests/retro_render_test.gd -- "$utd_captures"
+open "$utd_captures"
+```
 
 ## Renderer
 
-The project uses Godot's **Compatibility** renderer (`gl_compatibility`). It supports core 3D features and a broad range of desktop hardware, which suits the game's low-poly geometry and lightweight performance goals across macOS, Linux, and Windows. This choice is a foundation setting. Later visual prototypes will establish the lighting and retro rendering treatment. [Godot renderer overview](https://docs.godotengine.org/en/stable/tutorials/rendering/renderers.html)
+The project uses Godot's **Compatibility** renderer (`gl_compatibility`). It supports core 3D features and a broad range of desktop hardware, which suits the game's low-poly geometry and lightweight performance goals across macOS, Linux, and Windows. The rendering lab presents a separately sized 3D world with nearest filtering and draws the HUD at window resolution. Stage 2.1 will establish the artistic visual prototype. [Godot renderer overview](https://docs.godotengine.org/en/stable/tutorials/rendering/renderers.html)
 
 ## Project layout
 
@@ -83,7 +106,9 @@ The project uses Godot's **Compatibility** renderer (`gl_compatibility`). It sup
 - `scenes/development/movement_test.tscn` exercises the player in a simple test layout.
 - `scenes/development/interaction_test.tscn` exercises interaction and a narrow passage.
 - `scenes/ui/interaction_indicator.tscn` provides the temporary aiming dot and contextual prompt.
-- `tests/` contains the headless bootstrap, movement, interaction, and development UI layout checks.
+- `scenes/shared/rendering/` holds the world display, configurable render profile, and shaders.
+- `scenes/development/retro_render_test.tscn` exercises rendering, resizing, and interaction.
+- `tests/` contains the bootstrap, movement, interaction, development UI layout, and retro rendering checks.
 - The root Markdown files hold the architecture, design, roadmap, development standards, and third-party notices.
 
-`main` starts from the approved Stage 0 foundation. Stage 1 work is on `utd-stage-1`. The owner accepted the Stage 1.2 controls and interaction behavior, and the readability refinement is ready for verification. Stages 1.3 and 1.4 each require explicit project owner approval to begin.
+`main` starts from the approved Stage 0 foundation. Stage 1 work is on `utd-stage-1`. The owner manually tested and approved Stage 1.2 including the readability refinement. Stage 1.3 is ready for owner playtesting. Stage 1.4 and Stage 2.1 require explicit owner approval.

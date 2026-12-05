@@ -10,8 +10,8 @@ Work proceeds in order. Each new stage requires explicit project owner approval.
 ## Stage 1 — Player foundation
 
 - 1.1: First-person movement. Implemented, manually tested, and approved by the project owner.
-- 1.2: Camera, collisions, and interactions. Movement, camera, collisions, and interactions manually tested and accepted by the owner. UI readability refinement pending owner verification.
-- 1.3: Basic retro rendering infrastructure. Pending explicit project owner approval to begin.
+- 1.2: Camera, collisions, and interactions. Implemented, including the UI readability refinement. Manually tested and explicitly approved by the project owner.
+- 1.3: Retro rendering infrastructure. Shared resolution presets, nearest presentation, optional color effects and a development rendering lab implemented. Awaiting owner playtest and approval.
 - 1.4: Advanced movement and recovery. Pending explicit project owner approval to begin.
   - Exploration sprint without stamina and support for customizable movement controls. Jumping and crouching require explicit approval.
   - Deliberate manual recovery through a customizable input action and per-environment safe respawn points.

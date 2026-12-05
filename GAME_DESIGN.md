@@ -16,7 +16,7 @@ Explore surreal, psychedelic spaces outside conventional time and space. Aim for
 
 Use minimalist retro 3D, low-poly geometric architecture, distinct palettes across spaces, impossible architecture, non-Euclidean spatial illusions, and deliberate lighting and composition. Movement and camera controls should feel smooth and responsive. The mood may be unsettling or fascinating without conventional horror being a requirement.
 
-The movement and interaction scenes are temporary development fixtures. The final visual direction remains minimalist retro low-poly, surreal, psychedelic, colorful, and artistically distinctive. Stage 1.3 covers retro rendering infrastructure. Stage 2.1 covers the artistic visual prototype.
+The movement, interaction, and rendering labs are temporary development fixtures. Early 3D games, including the PS1 era, inform the use of crisp pixels, geometric silhouettes, restrained effects, and carefully controlled lighting. Each environment can have its own palette. The final visual direction remains minimalist retro low-poly, surreal, psychedelic, colorful, and artistically distinctive. Stage 1.3 covers retro rendering infrastructure. Stage 2.1 covers the artistic visual prototype.
 
 ### Opening wooden room
 

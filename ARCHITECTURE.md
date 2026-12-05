@@ -1,6 +1,6 @@
 # Usually Timeless Doors architecture
 
-The owner approved the Stage 0 foundation and Stage 1.1 movement. Stage 1.2 adds a shared interaction component and an isolated test scene. Introduce future components when an approved stage first needs them.
+The owner approved the Stage 0 foundation, Stage 1.1 movement, and Stage 1.2 interactions including the UI readability refinement. Stage 1.3 adds a shared rendering display and a separate comparison lab. Introduce future components when an approved stage first needs them.
 
 ## Project organization
 
@@ -12,6 +12,7 @@ Keep a feature's scenes, attached scripts, and feature-specific resources togeth
 | `scenes/development/` | Development-only scenes for exercising features independently. |
 | `scenes/app/` | Future application root. Mounts the selected mode, owns navigation to and from the menu, and passes settings to the active session. |
 | `scenes/shared/player/` | Reusable player scene. The body owns motion and collision, the camera rig owns view orientation, and the camera's ray queries nearby targets. |
+| `scenes/shared/rendering/` | Shared world display, render profile, and presentation and unlit palette shaders. |
 | `scenes/shared/transitions/` | Reusable screen fades and scene-change presentation. |
 | `scenes/shared/audio/` | Reusable sound playback helpers, spatial emitters, and ambience components as needed. |
 | `scenes/ui/` | Reusable interaction indicator and future main menu, pause screen, and settings UI. Mode-specific text and prompts belong with their modes. |
@@ -19,7 +20,7 @@ Keep a feature's scenes, attached scripts, and feature-specific resources togeth
 | `scenes/doorless_times/` | Separate session, house scene, scripted visitors and escalation, collapse, and ending. |
 | `resources/settings/` | Shared defaults for audio, graphics, mouse sensitivity, and field of view. Use Godot's input actions for control bindings and `user://` for local preferences when persistence is implemented. |
 | `assets/` | Reusable materials, shaders, models, textures, and audio. Keep sound effects, ambience, and future owner-supplied music in separate subfolders under `assets/audio/` when assets arrive. |
-| `tests/` | Dependency-free GDScript checks run by Godot in headless mode. |
+| `tests/` | Dependency-free GDScript checks, including a graphical extension to the headless rendering suite. |
 
 ## Planned scene hierarchy
 
@@ -56,7 +57,19 @@ Attach an `Interactable` child named `Interactable` to the relevant physics body
 
 The separate indicator scene listens to the ray's `prompt_changed` signal and reads its displayed keyboard binding from InputMap. The test scene wires the signal directly. Future game scenes can choose their own presentation and refresh the prompt when applying new bindings. InputMap actions also support future movement customization. Stage 7.3 will own persistence and expose only display capabilities supported on the current platform.
 
-Temporary development overlays use window-resolution canvas items with a 1152 × 648 layout reference. Anchors keep the aiming dot centered and give labels room to wrap at different aspect ratios. Godot keeps HiDPI support enabled. Future retro rendering should reduce the 3D render resolution independently so screen-space text stays sharp at the window's output resolution. [Godot multiple-resolution guide](https://docs.godotengine.org/en/4.7/tutorials/rendering/multiple_resolutions.html)
+Temporary development overlays use window-resolution canvas items with a 1152 × 648 layout reference. Anchors keep the aiming dot centered and give labels room to wrap at different aspect ratios. Godot keeps HiDPI support enabled. The rendering lab mounts these overlays on the root canvas so screen-space text stays sharp at the window's output resolution. [Godot multiple-resolution guide](https://docs.godotengine.org/en/4.7/tutorials/rendering/multiple_resolutions.html)
+
+## Shared retro rendering
+
+Either session can instance `retro_display.tscn` as a full-rect control and mount its environment and player under `Surface/World`. This SubViewport owns the 3D world, the active camera and its physics ray. Its SubViewportContainer routes input to the player, whose mouse look uses physical screen motion. Put screen-space indicators in a CanvasLayer on the outer viewport and connect the same prompt signal as in the interaction scene. Resizing the render target keeps the player, physics world and camera alive.
+
+`RetroProfile` is an Inspector-editable Resource. Assign a profile to the display and call `refresh()` after changing its values. Duplicate a shared profile first if changes should belong to one session. The display recalculates on window or layout changes. Presets target 240, 360 (default), or 480 internal rows, capped at the output height. Native uses both output dimensions. Width is rounded from the actual output aspect ratio. An explicitly sized viewport keeps these targets independent of window resolution and the engine's 3D scale limits. Nearest sampling fills the window. At fractional scales, adjacent source pixels may occupy different numbers of output pixels.
+
+The normal path draws the world once and presents its texture directly. Optional canvas shading runs on that same presentation draw with no screen copy. Quantization rounds each RGB channel to 32 levels by default (configurable from 2 to 256). Ordered dithering uses a fixed 4 × 4 Bayer pattern anchored to internal pixels and also works independently. Both switches default off. Materials can use nearest-filtered low-resolution textures and flat faces. The lab uses two original 16 × 16 textures and ordinary Godot materials. Distance fog is an independent Environment property, off by default in the lab. Vertex snapping and affine texture distortion are outside this implementation.
+
+For a strict-palette environment, author opaque surfaces with `palette_flat.gdshader`, choose one of the four approved inks for each surface and background, use neutral tonemapping, and disable environment fog and color adjustments. The material ignores lighting, shadows and fog. Enable `preserve_palette` on that environment's display profile. It supersedes both optional color effects and maps the final world sample to the nearest of the four exact RGB values. This corrects single-byte framebuffer rounding even on flat surfaces. Other environments use the ordinary profile. The graphical test checks every window pixel in an isolated four-swatch scene. Screen-space UI is composed separately.
+
+Compatibility is the renderer for all three desktop targets. The shaders use ordinary canvas and spatial features. Validate actual output on each target GPU before release, especially for exact RGB values. The lab supplies no frame-time or power benchmark.
 
 ## Future movement and recovery
 
@@ -84,7 +97,7 @@ Keep Compatibility as the baseline for lightweight, retro low-poly visuals. Use 
 
 ## Open decisions and current limits
 
-The bootstrap remains the default startup scene. The standalone movement and interaction scenes use temporary development geometry and UI. The artistic prototype is scheduled for Stage 2.1. Platform exports and renderer performance measurements remain open.
+The bootstrap remains the default startup scene. The standalone movement, interaction and rendering scenes use temporary development geometry and UI. The artistic prototype is scheduled for Stage 2.1. Platform exports and renderer performance measurements remain open.
 
 Environment count and exact designs, real-time portal rendering, save systems, puzzle mechanics, distribution pricing, and project licensing remain open. Candidate weighting, the exact progression gates, what visit history survives the normal loop, and whether any environment state persists across revisits will be decided when the relevant systems and approved environments can be tested.
 
