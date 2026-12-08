@@ -16,6 +16,12 @@ Explore surreal, psychedelic spaces outside conventional time and space. Aim for
 
 Use minimalist retro 3D, low-poly geometric architecture, distinct palettes across spaces, impossible architecture, non-Euclidean spatial illusions, and deliberate lighting and composition. Movement and camera controls should feel smooth and responsive. The mood may be unsettling or fascinating without conventional horror being a requirement.
 
+The movement, interaction, and rendering labs are temporary development fixtures. Early 3D games, including the PS1 era, inform the use of crisp pixels, geometric silhouettes, restrained effects, and carefully controlled lighting. Each environment can have its own palette. The final visual direction remains minimalist retro low-poly, surreal, psychedelic, colorful, and artistically distinctive. Stage 1.3 covers retro rendering infrastructure. Stage 2.1 covers the artistic visual prototype.
+
+The approved rendering defaults are 360p internal world resolution, 32-level color quantization, and environment-specific distance fog enabled. Ordered dithering defaults off. The world and UI render independently. The hidden environment uses its dedicated exact-palette overrides.
+
+The owner prefers intentionally retro typography. Pixel Operator and VT323 are approved candidates for the Stage 2.1 visual evaluation. The final selection and integration are open. Keep UI text readable at its own output resolution.
+
 ### Opening wooden room
 
 The player awakens inside a strange, old, windowless wooden room with one door. Before the door opens, show “Do you remember anything?” with the answers “YES” and “NO”. The player may attempt to select YES, but the selection always returns to NO and YES can never be confirmed. Confirming NO opens the door. The game leaves the behavior unexplained.
@@ -66,6 +72,18 @@ Development covers non-musical sound design for door opening and closing, creaks
 ## Technical and artistic principles
 
 Keep dependencies minimal, the architecture modular and extensible, and the implementations simple and reliable. Favor lightweight performance, responsive first-person controls, and deliberate art direction over development speed. Support future audio, graphics, mouse sensitivity, and field-of-view settings. Preserve the approved narrative and artistic decisions. Multiplayer, combat, inventory, crafting, and puzzle systems require an explicit request.
+
+### Movement, recovery, and future settings
+
+Stage 1.4 adds an exploration sprint without stamina, a restrained grounded jump explicitly approved by the owner, and walkable inclines. Crouching remains optional and requires explicit approval. Movement and recovery controls use customizable actions.
+
+Recovery in Stage 1.4 returns the player to an authored safe recovery point in the current environment with a short, smooth transition. Players request manual recovery with a customizable input action that requires deliberate activation. Leaving safe bounds or falling for an unintended prolonged period triggers automatic recovery. Each environment can configure recovery rules for intentional long falls or unusual spatial mechanics. Recovery preserves progression, door connections, and session state. The game has no conventional death mechanic, health system, or respawn penalty.
+
+Stage 7.3 settings will offer customizable keyboard bindings, mouse sensitivity, field of view, display resolution, supported fullscreen, borderless, and windowed modes, and display refresh rate selection where the OS and hardware allow it. Frame rate limits and VSync have their own controls. Include master, music, and sound effect volume, relevant retro rendering options, and a restore-defaults action. Store preferences locally across launches and surface only supported display choices as functional settings.
+
+### Release
+
+The first release targets macOS, Windows, and Linux. Each supported platform's package must use a custom application icon suited to that platform. Evaluate additional architectures and Steam Deck compatibility later.
 
 ## Optional ideas
 

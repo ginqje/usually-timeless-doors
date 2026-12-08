@@ -9,13 +9,18 @@ Work proceeds in order. Each new stage requires explicit project owner approval.
 
 ## Stage 1 — Player foundation
 
-- 1.1: First-person movement. Implemented and pending owner playtesting and approval.
-- 1.2: Camera, collisions, and interactions. Pending explicit project owner approval to begin.
-- 1.3: Basic retro rendering infrastructure.
+- 1.1: First-person movement. Implemented, manually tested, and approved by the project owner.
+- 1.2: Camera, collisions, and interactions. Implemented, including the UI readability refinement. Manually tested and explicitly approved by the project owner.
+- 1.3: Retro rendering infrastructure. Shared resolution presets, nearest presentation, optional color effects and a development rendering lab implemented. Manually reviewed and explicitly approved by the project owner.
+- 1.4: Advanced movement and recovery. Implemented and awaiting owner playtest and approval.
+  - Exploration sprint without stamina, owner-approved grounded jumping, slope traversal, and support for customizable movement controls. Crouching requires explicit approval.
+  - Deliberate manual recovery through a customizable input action and per-environment safe respawn points.
+  - Automatic recovery outside safe bounds or after unintended prolonged falls, with configurable rules for intentional long falls and unusual spatial mechanics.
+  - A short, smooth transition that preserves progression, door connections, and session state. No conventional death, health system, or respawn penalty.
 
 ## Stage 2 — Visual identity
 
-- 2.1: Low-poly visual style prototype.
+- 2.1: Artistic visual prototype for the minimalist retro low-poly, surreal, psychedelic, and colorful direction. Evaluate Pixel Operator and VT323 for the retro typography.
 - 2.2: Opening wooden room.
 - 2.3: Memory question and impossible YES selection.
 
@@ -54,6 +59,10 @@ Work proceeds in order. Each new stage requires explicit project owner approval.
 - 7.1: Main menu.
 - 7.2: Reverse/swap button.
 - 7.3: Settings and pause menu.
+  - Customizable keyboard bindings, mouse sensitivity, and field of view.
+  - Resolution, supported fullscreen, borderless, and windowed modes, and refresh rate selection where the OS and hardware support it. Unsupported display choices must never appear as functional settings.
+  - Independent frame rate limits, VSync, and relevant retro rendering options.
+  - Master, music, and sound effect volume, restore defaults, and persistent local settings storage.
 
 ## Stage 8 — Sound design
 
@@ -76,6 +85,10 @@ Work proceeds in order. Each new stage requires explicit project owner approval.
 
 ## Stage 11 — Release
 
-- 11.1: macOS, Linux, and Windows exports.
-- 11.2: Independent playtesting.
-- 11.3: Final release and itch.io preparation.
+- 11.1: Platform-specific exports, packaging, and custom application icons for macOS, Windows, and Linux.
+- 11.2: Platform compatibility and independent playtesting.
+- 11.3: GitHub repository presentation, README, release documentation, and download links.
+- 11.4: itch.io page and promotional materials.
+- 11.5: Final v1.0.0 release.
+
+Evaluate additional architectures and Steam Deck compatibility later.

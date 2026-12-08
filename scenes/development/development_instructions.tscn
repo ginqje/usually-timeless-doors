@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[node name="Instructions" type="Label"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 16.0
+offset_top = 14.0
+offset_right = -16.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.08, 0.1, 0.12, 1)
+theme_override_constants/line_spacing = 4
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 26
+autowrap_mode = 3

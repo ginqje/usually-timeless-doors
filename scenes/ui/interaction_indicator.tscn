@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/interaction_indicator.gd" id="1_indicator"]
+
+[node name="InteractionIndicator" type="CanvasLayer"]
+script = ExtResource("1_indicator")
+
+[node name="DotOutline" type="ColorRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -3.0
+offset_top = -3.0
+offset_right = 3.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(0.07, 0.09, 0.11, 0.8)
+
+[node name="Dot" type="ColorRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.98, 0.98, 0.96, 0.9)
+
+[node name="Prompt" type="Label" parent="."]
+visible = false
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 18.0
+offset_top = 18.0
+offset_right = -18.0
+offset_bottom = 58.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.07, 0.09, 0.11, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
