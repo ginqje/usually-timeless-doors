@@ -24,6 +24,7 @@ func _run() -> void:
 	_expect(profile.internal_size(Vector2i.ZERO) == Vector2i(2, 2), "minimum viewport size")
 	profile.set("preset", 99)
 	_expect(profile.preset == RetroProfile.Preset.MEDIUM_360, "invalid preset fallback")
+	_expect(profile.quantization and not profile.dithering and profile.distance_fog, "approved default effects")
 	profile.color_levels = 0
 	_expect(profile.color_levels == 2, "color level lower bound")
 
@@ -81,22 +82,24 @@ func _run() -> void:
 	_key(KEY_E)
 	await _settle()
 
-	var keys := [KEY_Q, KEY_T, KEY_Q, KEY_T]
+	var keys := [KEY_T, KEY_Q, KEY_T, KEY_Q]
 	for i in range(keys.size()):
 		_key(keys[i])
 		await _settle()
 		var q := display.profile.quantization
 		var d := display.profile.dithering
-		_expect(q == (i < 2) and d == (i == 1 or i == 2), "independent effect switches")
+		_expect(q == (i == 0 or i == 3) and d == (i < 2), "independent effect switches")
 		_expect((display.surface.material != null) == (q or d), "processing bypass")
 		if graphical:
 			await _capture("color_%d_%d" % [int(q), int(d)])
+	_expect(lab.environment.fog_enabled, "fog defaults on in lab")
 	_key(KEY_G)
 	await _settle()
-	_expect(lab.environment.fog_enabled, "fog toggle")
+	_expect(not lab.environment.fog_enabled, "independent fog toggle")
+	_key(KEY_G)
+	await _settle()
 	if graphical:
 		await _capture("fog")
-	_key(KEY_G)
 	root.size = Vector2i(1000, 700)
 	await _settle()
 	_expect(display.world.size == Vector2i(514, 360), "live resize")
@@ -129,7 +132,9 @@ func _check_palette() -> void:
 	display.profile.preserve_palette = true
 	display.profile.quantization = true
 	display.profile.dithering = true
+	display.environment = Environment.new()
 	root.add_child(display)
+	_expect(not display.environment.fog_enabled, "strict palette overrides default fog")
 	var camera := Camera3D.new()
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	camera.size = 2.0

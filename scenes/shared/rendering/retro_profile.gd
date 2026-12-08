@@ -10,8 +10,9 @@ const HEIGHTS := [240, 360, 480]
 			preset = Preset.MEDIUM_360
 		else:
 			preset = value
-@export var quantization := false
+@export var quantization := true
 @export var dithering := false
+@export var distance_fog := true
 @export_range(2, 256) var color_levels := 32:
 	set(value):
 		color_levels = clampi(value, 2, 256)

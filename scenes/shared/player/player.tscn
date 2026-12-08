@@ -8,6 +8,8 @@ radius = 0.32
 height = 1.8
 
 [node name="Player" type="CharacterBody3D"]
+floor_snap_length = 0.25
+floor_constant_speed = true
 script = ExtResource("1_player")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]

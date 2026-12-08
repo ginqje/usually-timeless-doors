@@ -1,0 +1,256 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/development/advanced_movement_test.gd" id="lab"]
+[ext_resource type="PackedScene" path="res://scenes/shared/rendering/retro_display.tscn" id="display"]
+[ext_resource type="PackedScene" path="res://scenes/shared/player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/development/interaction_fixture.tscn" id="fixture"]
+[ext_resource type="PackedScene" path="res://scenes/ui/interaction_indicator.tscn" id="indicator"]
+[ext_resource type="PackedScene" path="res://scenes/development/development_instructions.tscn" id="instructions"]
+[ext_resource type="Script" path="res://scenes/shared/recovery/environment_recovery.gd" id="recovery"]
+[ext_resource type="PackedScene" path="res://scenes/shared/recovery/recovery_overlay.tscn" id="overlay"]
+
+[sub_resource type="Environment" id="Environment"]
+resource_local_to_scene = true
+background_mode = 1
+background_color = Color(0.10, 0.13, 0.23, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.84, 0.88, 1, 1)
+ambient_light_energy = 0.60
+fog_light_color = Color(0.24, 0.27, 0.43, 1)
+fog_density = 0.018
+
+[sub_resource type="StandardMaterial3D" id="slate"]
+albedo_color = Color(0.28, 0.35, 0.44, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="walkable"]
+albedo_color = Color(0.22, 0.67, 0.54, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="steep"]
+albedo_color = Color(0.78, 0.32, 0.38, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="yellow"]
+albedo_color = Color(0.82, 0.67, 0.21, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="purple"]
+albedo_color = Color(0.39, 0.32, 0.68, 1)
+roughness = 1.0
+
+[node name="AdvancedMovementTest" type="Node"]
+script = ExtResource("lab")
+
+[node name="Display" instance=ExtResource("display") parent="."]
+
+[node name="Lighting" type="WorldEnvironment" parent="Display/Surface/World"]
+environment = SubResource("Environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="Display/Surface/World"]
+rotation = Vector3(-0.92, -0.4, 0)
+shadow_enabled = true
+
+[node name="Courtyard" type="CSGBox3D" parent="Display/Surface/World"]
+position = Vector3(0, -0.2, -0.5)
+size = Vector3(44, 0.4, 33)
+material = SubResource("slate")
+use_collision = true
+
+[node name="Slope15" type="CSGBox3D" parent="Display/Surface/World"]
+position = Vector3(-17, 0.712681, -10.4325)
+rotation = Vector3(0.261799, 0, 0)
+size = Vector3(4, 0.4, 7)
+material = SubResource("walkable")
+use_collision = true
+
+[node name="Slope15Label" type="Label3D" parent="Display/Surface/World"]
+position = Vector3(-17, 2.2, -7)
+billboard = 1
+pixel_size = 0.011
+font_size = 54
+outline_size = 12
+text = "15°"
+
+[node name="Slope30" type="CSGBox3D" parent="Display/Surface/World"]
+position = Vector3(-10, 1.57679, -10.1311)
+rotation = Vector3(0.523599, 0, 0)
+size = Vector3(4, 0.4, 7)
+material = SubResource("walkable")
+use_collision = true
+
+[node name="Slope30Label" type="Label3D" parent="Display/Surface/World"]
+position = Vector3(-10, 2.2, -7)
+billboard = 1
+pixel_size = 0.011
+font_size = 54
+outline_size = 12
+text = "30°"
+
+[node name="Slope45" type="CSGBox3D" parent="Display/Surface/World"]
+position = Vector3(-3, 2.33345, -9.6163)
+rotation = Vector3(0.785398, 0, 0)
+size = Vector3(4, 0.4, 7)
+material = SubResource("walkable")
+use_collision = true
+
+[node name="Slope45Label" type="Label3D" parent="Display/Surface/World"]
+position = Vector3(-3, 2.2, -7)
+billboard = 1
+pixel_size = 0.011
+font_size = 54
+outline_size = 12
+text = "45°"
+
+[node name="Slope50" type="CSGBox3D" parent="Display/Surface/World"]
+position = Vector3(4, 2.5526, -9.40297)
+rotation = Vector3(0.872665, 0, 0)
+size = Vector3(4, 0.4, 7)
+material = SubResource("steep")
+use_collision = true
+
+[node name="Slope50Label" type="Label3D" parent="Display/Surface/World"]
+position = Vector3(4, 2.2, -7)
+billboard = 1
+pixel_size = 0.011
+font_size = 54
+outline_size = 12
+text = "50°"
+
+[node name="Slope60" type="CSGBox3D" parent="Display/Surface/World"]
+position = Vector3(11, 2.93109, -8.92321)
+rotation = Vector3(1.0472, 0, 0)
+size = Vector3(4, 0.4, 7)
+material = SubResource("steep")
+use_collision = true
+
+[node name="Slope60Label" type="Label3D" parent="Display/Surface/World"]
+position = Vector3(11, 2.2, -7)
+billboard = 1
+pixel_size = 0.011
+font_size = 54
+outline_size = 12
+text = "60°"
+
+[node name="Wall" type="CSGBox3D" parent="Display/Surface/World"]
+position = Vector3(18, 2.25, -9)
+size = Vector3(4, 4.5, 0.45)
+material = SubResource("steep")
+use_collision = true
+
+[node name="WallLabel" type="Label3D" parent="Display/Surface/World"]
+position = Vector3(18, 2.2, -7)
+billboard = 1
+pixel_size = 0.011
+font_size = 54
+outline_size = 12
+text = "90° WALL"
+
+[node name="PassageWest" type="CSGBox3D" parent="Display/Surface/World"]
+position = Vector3(-12.6, 1.25, 4)
+size = Vector3(0.25, 2.5, 6)
+material = SubResource("purple")
+use_collision = true
+
+[node name="PassageEast" type="CSGBox3D" parent="Display/Surface/World"]
+position = Vector3(-11.4, 1.25, 4)
+size = Vector3(0.25, 2.5, 6)
+material = SubResource("purple")
+use_collision = true
+
+[node name="PassageLabel" type="Label3D" parent="Display/Surface/World"]
+position = Vector3(-12, 2.8, 7.9)
+billboard = 1
+pixel_size = 0.011
+font_size = 54
+outline_size = 12
+text = "NARROW PASSAGE"
+
+[node name="JumpBlock" type="CSGBox3D" parent="Display/Surface/World"]
+position = Vector3(-5, 0.2, 0)
+size = Vector3(3, 0.4, 1.1)
+material = SubResource("yellow")
+use_collision = true
+
+[node name="JumpLabel" type="Label3D" parent="Display/Surface/World"]
+position = Vector3(-5, 2, 1.6)
+billboard = 1
+pixel_size = 0.011
+font_size = 54
+outline_size = 12
+text = "LOW JUMP"
+
+[node name="PlatformApproach" type="CSGBox3D" parent="Display/Surface/World"]
+position = Vector3(14, 0.583272, 4.94954)
+rotation = Vector3(-0.261799, 0, 0)
+size = Vector3(4, 0.4, 6)
+material = SubResource("walkable")
+use_collision = true
+
+[node name="DropPlatform" type="CSGBox3D" parent="Display/Surface/World"]
+position = Vector3(14, 0.77646, 9.79555)
+size = Vector3(4, 1.55292, 4)
+material = SubResource("purple")
+use_collision = true
+
+[node name="PlatformLabel" type="Label3D" parent="Display/Surface/World"]
+position = Vector3(14, 3.1, 8.4)
+billboard = 1
+pixel_size = 0.011
+font_size = 54
+outline_size = 12
+text = "SAFE DROP"
+
+[node name="RunLabel" type="Label3D" parent="Display/Surface/World"]
+position = Vector3(4, 2, 3)
+billboard = 1
+pixel_size = 0.011
+font_size = 54
+outline_size = 12
+text = "WALK / SPRINT"
+
+[node name="VoidLabel" type="Label3D" parent="Display/Surface/World"]
+position = Vector3(0, 1.8, 15)
+billboard = 1
+pixel_size = 0.011
+font_size = 54
+outline_size = 12
+text = "VOID BEYOND EDGE"
+
+[node name="EntryLabel" type="Label3D" parent="Display/Surface/World"]
+position = Vector3(-2.5, 1.3, 11)
+billboard = 1
+pixel_size = 0.011
+font_size = 54
+outline_size = 12
+text = "SAFE ENTRY"
+
+[node name="Sample" instance=ExtResource("fixture") parent="Display/Surface/World"]
+position = Vector3(0, 1.55, 8.8)
+fixture_label = "SAMPLE"
+
+[node name="Player" instance=ExtResource("player") parent="Display/Surface/World"]
+position = Vector3(0, 0.08, 11)
+
+[node name="Recovery" type="Node3D" node_paths=PackedStringArray("player", "safe_points") parent="Display/Surface/World"]
+script = ExtResource("recovery")
+player = NodePath("../Player")
+safe_points = [NodePath("Entry"), NodePath("Reserve")]
+vertical_bounds = Vector2(-55, 20)
+
+[node name="Entry" type="Marker3D" parent="Display/Surface/World/Recovery"]
+position = Vector3(0, 0.08, 11)
+
+[node name="Reserve" type="Marker3D" parent="Display/Surface/World/Recovery"]
+position = Vector3(3, 0.08, 11)
+
+[node name="Indicator" instance=ExtResource("indicator") parent="."]
+
+[node name="Instructions" instance=ExtResource("instructions") parent="Indicator"]
+
+[node name="RecoveryOverlay" instance=ExtResource("overlay") parent="."]
+
+[connection signal="prompt_changed" from="Display/Surface/World/Player/CameraRig/Camera3D/InteractionRay" to="Indicator" method="set_prompt"]
+[connection signal="fade_changed" from="Display/Surface/World/Recovery" to="RecoveryOverlay" method="set_fade"]
+[connection signal="hold_changed" from="Display/Surface/World/Recovery" to="RecoveryOverlay" method="set_hold"]
+[connection signal="recovered" from="Display/Surface/World/Recovery" to="." method="_on_recovered"]

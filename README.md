@@ -56,7 +56,17 @@ Open `scenes/development/retro_render_test.tscn` in the FileSystem panel and cli
 | **T** | Toggle ordered dithering. |
 | **G** | Toggle distance fog. |
 
-All three effects start off. Compare **2** and **4** at the same viewing angle, then try each effect alone and in combination. Use **WASD** and the mouse to move and look. Aim at **SAMPLE** and press **E** to change its color. Release the pointer with **Esc**, resize to a different aspect ratio and confirm the dot stays centered and the instructions remain sharp. Left-click to resume. These comparison keys are local to the lab.
+Color quantization and distance fog start on. Ordered dithering starts off. Compare **2** and **4** at the same viewing angle, then try each effect alone and in combination. Use **WASD** and the mouse to move and look. Aim at **SAMPLE** and press **E** to change its color. Release the pointer with **Esc**, resize to a different aspect ratio and confirm the dot stays centered and the instructions remain sharp. Left-click to resume. These comparison keys are local to the lab.
+
+## Playtest advanced movement and recovery
+
+1. In the Godot **FileSystem** panel, open `scenes/development/advanced_movement_test.tscn` and click **Run Current Scene**. The overlay should show **Color steps on**, **Dither off**, and **Fog on**. In a normal large window, the internal world height reads **360**.
+2. Use **WASD** on the marked open area. Hold **Left Shift** to sprint and release it while still moving. Try a diagonal and check the speed readout. Press or hold **Space** at the low yellow block. One press gives one jump. Walk through the narrow passage.
+3. Walk up and down the green 15°, 30°, and 45° ramps. Stop on each and check for drift. Push into the pink 50° and 60° ramps and the wall. Walk up the separate approach to **SAFE DROP** and step off onto the courtyard.
+4. Aim at **SAMPLE** near the entry and press **E** to change its color. Move away, hold **R** briefly, and release it. Hold it again for two seconds and check that the fade returns you to **SAFE ENTRY** with the fixture still in its changed state.
+5. Press **Esc** and hold **R** to check that recovery stays inactive. Left-click to recapture the pointer. Walk off the edge marked **VOID BEYOND EDGE** and wait for automatic recovery. Stop with the editor's **Stop** button.
+
+The initial walk and sprint speeds are 3.5 and 5.5 m/s. Jump height targets 0.8 m and air control defaults to 35% of ground response. The walkable slope limit is 45° with 0.25 m floor snap. Select **Player** or **Recovery** in the Godot scene tree to adjust the defaults. The bindings are under **Project → Project Settings → Input Map**.
 
 ## Command-line validation
 
@@ -81,16 +91,19 @@ utd_godot=/Applications/Godot.app/Contents/MacOS/Godot
 "$utd_godot" --headless --path . --script res://tests/development_ui_layout_test.gd
 "$utd_godot" --headless --path . --scene res://scenes/development/retro_render_test.tscn --quit-after 30
 "$utd_godot" --headless --path . --script res://tests/retro_render_test.gd
+"$utd_godot" --headless --path . --scene res://scenes/development/advanced_movement_test.tscn --quit-after 30
+"$utd_godot" --headless --path . --script res://tests/advanced_movement_test.gd
 git check-ignore -v .godot/editor/project_metadata.cfg
 ```
 
-These commands import the project, parse the scripts, start all four scenes, and run the automated tests. Each test prints `PASS` on success and exits nonzero on failure. Add `--fixed-fps 30` or `--fixed-fps 144` to the player test command to repeat it at different simulated render rates. The final command confirms that Git ignores Godot's editor cache. On Windows or Linux, use the same Godot arguments with the path to your installed Godot executable. [Godot command-line reference](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html)
+These commands import the project, parse the scripts, start all five scenes, and run the automated tests. Each test prints `PASS` on success and exits nonzero on failure. Add `--fixed-fps 30` or `--fixed-fps 144` to the player test command to repeat it at different simulated render rates. The final command confirms that Git ignores Godot's editor cache. On Windows or Linux, use the same Godot arguments with the path to your installed Godot executable. [Godot command-line reference](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html)
 
 To exercise the actual GPU, run the following in the same terminal. The test opens a window, compares output sizes and interaction behavior, checks the exact four-color result, and saves PNGs for inspection. Keep the game window in focus during the test.
 
 ```sh
 utd_captures=$(mktemp -d)
 "$utd_godot" --path . --script res://tests/retro_render_test.gd -- "$utd_captures"
+"$utd_godot" --path . --script res://tests/advanced_movement_test.gd -- "$utd_captures"
 open "$utd_captures"
 ```
 
@@ -108,7 +121,9 @@ The project uses Godot's **Compatibility** renderer (`gl_compatibility`). It sup
 - `scenes/ui/interaction_indicator.tscn` provides the temporary aiming dot and contextual prompt.
 - `scenes/shared/rendering/` holds the world display, configurable render profile, and shaders.
 - `scenes/development/retro_render_test.tscn` exercises rendering, resizing, and interaction.
-- `tests/` contains the bootstrap, movement, interaction, development UI layout, and retro rendering checks.
+- `scenes/shared/recovery/` contains the per-environment policy and screen overlay.
+- `scenes/development/advanced_movement_test.tscn` exercises sprinting, jumps, ramps, recovery, and the approved rendering defaults.
+- `tests/` contains the bootstrap, movement, interaction, development UI layout, retro rendering, and advanced movement checks.
 - The root Markdown files hold the architecture, design, roadmap, development standards, and third-party notices.
 
-`main` starts from the approved Stage 0 foundation. Stage 1 work is on `utd-stage-1`. The owner manually tested and approved Stage 1.2 including the readability refinement. Stage 1.3 is ready for owner playtesting. Stage 1.4 and Stage 2.1 require explicit owner approval.
+`main` starts from the approved Stage 0 foundation. Stage 1 work is on `utd-stage-1`. The owner approved Stage 1.2 and its readability refinement and manually reviewed and approved Stage 1.3. Stage 1.4 is ready for owner playtesting. Stage 2.1 requires explicit owner approval.

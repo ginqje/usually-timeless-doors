@@ -43,6 +43,24 @@ move_right={
 ]
 }
 
+sprint={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"keycode":4194325,"location":1)
+]
+}
+
+jump={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"keycode":32)
+]
+}
+
+recover={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"keycode":82)
+]
+}
+
 [physics]
 
 common/physics_interpolation=true

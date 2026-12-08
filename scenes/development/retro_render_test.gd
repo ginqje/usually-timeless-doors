@@ -7,7 +7,8 @@ extends Node
 
 func _ready() -> void:
 	display.display_updated.connect(_show_status)
-	_show_status()
+	display.environment = environment
+	display.refresh()
 
 
 func _input(event: InputEvent) -> void:
@@ -21,7 +22,7 @@ func _input(event: InputEvent) -> void:
 		KEY_T:
 			display.profile.dithering = not display.profile.dithering
 		KEY_G:
-			environment.fog_enabled = not environment.fog_enabled
+			display.profile.distance_fog = not display.profile.distance_fog
 		_:
 			return
 	display.refresh()

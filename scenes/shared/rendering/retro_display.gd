@@ -8,6 +8,8 @@ const EXACT_PALETTE := preload("res://scenes/shared/rendering/exact_palette.gdsh
 @export var profile: RetroProfile = RetroProfile.new():
 	set(value):
 		profile = value if value != null else RetroProfile.new()
+var environment: Environment
+
 var _palette_material := ShaderMaterial.new()
 
 @onready var surface: SubViewportContainer = $Surface
@@ -30,6 +32,8 @@ func refresh() -> void:
 	world.size = profile.internal_size(output)
 	surface.size = Vector2(world.size)
 	surface.scale = size / Vector2(world.size)
+	if environment != null:
+		environment.fog_enabled = profile.distance_fog and not profile.preserve_palette
 	if profile.preserve_palette:
 		surface.material = _palette_material
 	elif not (profile.quantization or profile.dithering):
