@@ -1,0 +1,120 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/art_prototype/materials/opal.tres" id="opal"]
+
+[sub_resource type="StandardMaterial3D" id="pier"]
+albedo_color = Color(0.3490196, 0.4666667, 0.6274510, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="arch"]
+albedo_color = Color(0.5686275, 0.6627451, 0.7490196, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="inner"]
+albedo_color = Color(0.2078431, 0.2431373, 0.3803922, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="path"]
+albedo_color = Color(0.4901961, 0.5725490, 0.6627451, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="veil"]
+albedo_color = Color(0.4117647, 0.3725490, 0.5529412, 1)
+roughness = 0.92
+
+[node name="ImpossibleMonument" type="Node3D"]
+
+[node name="Deck" type="CSGPolygon3D" parent="."]
+position = Vector3(0, -0.8, 0)
+rotation = Vector3(1.5707963, 0, 0)
+polygon = PackedVector2Array(-2.5, 0, -2.5, -14.8, -7.5, -14.8, -7.5, -22, 7.5, -22, 7.5, -14.8, 2.5, -14.8, 2.5, 0)
+depth = 0.8
+material = SubResource("path")
+use_collision = true
+
+[node name="WestParapet" type="CSGBox3D" parent="."]
+position = Vector3(-6.3, 0.35, -19.15)
+size = Vector3(0.36, 0.7, 5.7)
+material = SubResource("inner")
+use_collision = true
+
+[node name="WestPier" type="CSGBox3D" parent="."]
+position = Vector3(-9.45, 5.2, -25)
+size = Vector3(3.6, 21, 4.4)
+material = SubResource("pier")
+rotation = Vector3(0, 0, 0.1745329)
+
+[node name="EastParapet" type="CSGBox3D" parent="."]
+position = Vector3(6.3, 0.35, -19.15)
+size = Vector3(0.36, 0.7, 5.7)
+material = SubResource("inner")
+use_collision = true
+
+[node name="EastPier" type="CSGBox3D" parent="."]
+position = Vector3(9.45, 5.2, -25)
+size = Vector3(3.6, 21, 4.4)
+material = SubResource("pier")
+rotation = Vector3(0, 0, -0.122173)
+
+[node name="Crossing" type="CSGBox3D" parent="."]
+position = Vector3(-3.5, 11, -26)
+size = Vector3(22, 2.8, 5.5)
+material = SubResource("arch")
+rotation = Vector3(0, -0.1745329, -0.06981317)
+
+[node name="HangingFin" type="CSGBox3D" parent="."]
+position = Vector3(2.4, 7.6, -21)
+size = Vector3(3.3, 14, 2.15)
+material = SubResource("veil")
+rotation = Vector3(0.122173, -0.4886922, 0.08726646)
+
+[node name="ReturnBeam" type="CSGBox3D" parent="."]
+position = Vector3(3.6, 14.7, -31)
+size = Vector3(18, 1.8, 3.3)
+material = SubResource("pier")
+rotation = Vector3(0, 0.2617994, 0.122173)
+
+[node name="HighParapet" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.35, -21.9)
+size = Vector3(12.1, 0.7, 0.38)
+material = SubResource("inner")
+use_collision = true
+
+[node name="FarSilhouette0" type="CSGBox3D" parent="."]
+position = Vector3(-18, 0, -34)
+size = Vector3(5, 15, 3.4)
+material = SubResource("inner")
+rotation = Vector3(0, 0.2443461, 0)
+
+[node name="FarSilhouette1" type="CSGBox3D" parent="."]
+position = Vector3(16, -1, -38)
+size = Vector3(5, 18, 3.4)
+material = SubResource("inner")
+rotation = Vector3(0, 0.4363323, 0)
+
+[node name="FarSilhouette2" type="CSGBox3D" parent="."]
+position = Vector3(-11, 1, -45)
+size = Vector3(4, 26, 2.72)
+material = SubResource("inner")
+rotation = Vector3(0, 0.6283185, 0)
+
+[node name="FarSilhouette3" type="CSGBox3D" parent="."]
+position = Vector3(11, 1, -53)
+size = Vector3(5, 25, 3.4)
+material = SubResource("inner")
+rotation = Vector3(0, 0.8203047, 0)
+
+[node name="FarSilhouette4" type="CSGBox3D" parent="."]
+position = Vector3(1, -4, -57)
+size = Vector3(7, 13, 4.76)
+material = SubResource("inner")
+rotation = Vector3(0, 1.012291, 0)
+
+[node name="PaleDisc" type="CSGCylinder3D" parent="."]
+position = Vector3(-5.6, 11.9, -54)
+radius = 5.5
+height = 0.32
+sides = 28
+material = ExtResource("opal")
+smooth_faces = false
+rotation = Vector3(1.570796, 0, 0)

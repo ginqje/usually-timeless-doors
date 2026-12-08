@@ -1,0 +1,195 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/art_prototype/materials/woven_stripe.tres" id="woven_stripe"]
+[ext_resource type="Material" path="res://assets/art_prototype/materials/opal.tres" id="opal"]
+
+[sub_resource type="StandardMaterial3D" id="umber"]
+albedo_color = Color(0.6549020, 0.3529412, 0.2823529, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="black"]
+albedo_color = Color(0.2627451, 0.2000000, 0.2588235, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="ivory"]
+albedo_color = Color(0.8745098, 0.7411765, 0.5019608, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="clay"]
+albedo_color = Color(0.7450980, 0.4705882, 0.3921569, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="plum"]
+albedo_color = Color(0.4627451, 0.3215686, 0.4117647, 1)
+roughness = 0.92
+
+[node name="BrokenLogic" type="Node3D"]
+
+[node name="WovenFloor" type="CSGBox3D" parent="."]
+position = Vector3(0, -0.32, -10)
+size = Vector3(14, 0.64, 20)
+material = ExtResource("woven_stripe")
+use_collision = true
+
+[node name="BackPlane" type="CSGBox3D" parent="."]
+position = Vector3(0, 4.3, -20.35)
+size = Vector3(14.8, 8.6, 0.64)
+material = SubResource("black")
+use_collision = true
+
+[node name="LeftSide" type="CSGBox3D" parent="."]
+position = Vector3(-7.2, 2.7, -10)
+size = Vector3(0.4, 5.4, 20)
+material = SubResource("umber")
+use_collision = true
+
+[node name="LeftEntrance" type="CSGBox3D" parent="."]
+position = Vector3(-4.66, 2.4, 0.2)
+size = Vector3(4.68, 4.8, 0.4)
+material = SubResource("black")
+use_collision = true
+
+[node name="RightSide" type="CSGBox3D" parent="."]
+position = Vector3(7.2, 2.7, -10)
+size = Vector3(0.4, 5.4, 20)
+material = SubResource("umber")
+use_collision = true
+
+[node name="RightEntrance" type="CSGBox3D" parent="."]
+position = Vector3(4.66, 2.4, 0.2)
+size = Vector3(4.68, 4.8, 0.4)
+material = SubResource("black")
+use_collision = true
+
+[node name="Lintel" type="CSGBox3D" parent="."]
+position = Vector3(0, 3.85, 0.2)
+size = Vector3(4.64, 1.9, 0.4)
+material = SubResource("clay")
+use_collision = true
+
+[node name="Frame0" type="Node3D" parent="."]
+position = Vector3(-1.2, 0, -5)
+rotation = Vector3(0, 0, -0.2268928)
+
+[node name="LeftJamb" type="CSGBox3D" parent="Frame0"]
+position = Vector3(-4.48, 1.97, 0)
+size = Vector3(0.54, 5.34, 0.56)
+material = SubResource("ivory")
+use_collision = true
+
+[node name="RightJamb" type="CSGBox3D" parent="Frame0"]
+position = Vector3(4.48, 1.97, 0)
+size = Vector3(0.54, 5.34, 0.56)
+material = SubResource("ivory")
+use_collision = true
+
+[node name="Header" type="CSGBox3D" parent="Frame0"]
+position = Vector3(0, 4.97, 0)
+size = Vector3(9.5, 0.66, 0.56)
+material = SubResource("ivory")
+use_collision = true
+
+[node name="Frame1" type="Node3D" parent="."]
+position = Vector3(-0.1, 0, -9.3)
+rotation = Vector3(0, 0, -0.08726646)
+
+[node name="LeftJamb" type="CSGBox3D" parent="Frame1"]
+position = Vector3(-4.58, 2.02, 0)
+size = Vector3(0.54, 5.44, 0.56)
+material = SubResource("clay")
+use_collision = true
+
+[node name="RightJamb" type="CSGBox3D" parent="Frame1"]
+position = Vector3(4.58, 2.02, 0)
+size = Vector3(0.54, 5.44, 0.56)
+material = SubResource("clay")
+use_collision = true
+
+[node name="Header" type="CSGBox3D" parent="Frame1"]
+position = Vector3(0, 5.07, 0)
+size = Vector3(9.7, 0.66, 0.56)
+material = SubResource("clay")
+use_collision = true
+
+[node name="Frame2" type="Node3D" parent="."]
+position = Vector3(1.1, 0, -13.5)
+rotation = Vector3(0, 0, 0.1570796)
+
+[node name="LeftJamb" type="CSGBox3D" parent="Frame2"]
+position = Vector3(-4.23, 2.07, 0)
+size = Vector3(0.54, 5.54, 0.56)
+material = SubResource("clay")
+use_collision = true
+
+[node name="RightJamb" type="CSGBox3D" parent="Frame2"]
+position = Vector3(4.23, 2.07, 0)
+size = Vector3(0.54, 5.54, 0.56)
+material = SubResource("clay")
+use_collision = true
+
+[node name="Header" type="CSGBox3D" parent="Frame2"]
+position = Vector3(0, 5.17, 0)
+size = Vector3(9, 0.66, 0.56)
+material = SubResource("clay")
+use_collision = true
+
+[node name="PalePanel" type="CSGBox3D" parent="."]
+position = Vector3(1.4, 3.1, -19.93)
+size = Vector3(2.7, 5.9, 0.18)
+material = ExtResource("opal")
+rotation = Vector3(0, 0, -0.2268928)
+
+[node name="PanelMask" type="CSGBox3D" parent="."]
+position = Vector3(1, 4.7, -19.6)
+size = Vector3(4.2, 0.54, 0.37)
+material = SubResource("black")
+rotation = Vector3(0, 0, 0.6632251)
+
+[node name="SuspendedStep0" type="CSGBox3D" parent="."]
+position = Vector3(-5.15, 4.65, -16.5)
+size = Vector3(0.64, 0.46, 2.7)
+material = SubResource("plum")
+
+[node name="SuspendedStep1" type="CSGBox3D" parent="."]
+position = Vector3(-4.51, 4.95, -16.5)
+size = Vector3(0.64, 0.46, 2.7)
+material = SubResource("plum")
+
+[node name="SuspendedStep2" type="CSGBox3D" parent="."]
+position = Vector3(-3.87, 5.25, -16.5)
+size = Vector3(0.64, 0.46, 2.7)
+material = SubResource("plum")
+
+[node name="SuspendedStep3" type="CSGBox3D" parent="."]
+position = Vector3(-3.23, 5.55, -16.5)
+size = Vector3(0.64, 0.46, 2.7)
+material = SubResource("plum")
+
+[node name="SuspendedStep4" type="CSGBox3D" parent="."]
+position = Vector3(-2.59, 5.85, -16.5)
+size = Vector3(0.64, 0.46, 2.7)
+material = SubResource("plum")
+
+[node name="SuspendedStep5" type="CSGBox3D" parent="."]
+position = Vector3(-1.95, 6.15, -16.5)
+size = Vector3(0.64, 0.46, 2.7)
+material = SubResource("plum")
+
+[node name="SuspendedStep6" type="CSGBox3D" parent="."]
+position = Vector3(-1.31, 6.45, -16.5)
+size = Vector3(0.64, 0.46, 2.7)
+material = SubResource("plum")
+
+[node name="WarmBounce" type="OmniLight3D" parent="."]
+position = Vector3(0, 4.2, -7)
+light_color = Color(1.0000000, 0.8392157, 0.6823529, 1)
+light_energy = 0.9
+omni_range = 12
+omni_attenuation = 1.1
+
+[node name="FarBounce" type="OmniLight3D" parent="."]
+position = Vector3(1, 5.2, -16)
+light_color = Color(0.9568627, 0.6784314, 0.5686275, 1)
+light_energy = 1.1
+omni_range = 10
+omni_attenuation = 1.1

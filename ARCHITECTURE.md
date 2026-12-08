@@ -1,6 +1,6 @@
 # Usually Timeless Doors architecture
 
-The owner approved the Stage 0 foundation, Stage 1.1 movement, and Stage 1.2 interactions including the UI readability refinement. The owner manually reviewed and explicitly approved Stage 1.3. Stage 1.4 adds sprinting, jumping, slope traversal, and an environment-scoped recovery component. Introduce future components when an approved stage first needs them.
+The owner approved the Stage 0 foundation, Stage 1.1 movement, and Stage 1.2 interactions including the UI readability refinement. The owner manually reviewed and explicitly approved Stage 1.3. The owner manually playtested and explicitly approved Stage 1.4, with a visual observation about possible overlapping surfaces in its lab. Stage 2.1 adds a separate artistic prototype and typography comparison. Introduce future components when an approved stage first needs them.
 
 ## Project organization
 
@@ -100,7 +100,7 @@ Keep Compatibility as the baseline for lightweight, retro low-poly visuals. Use 
 
 ## Open decisions and current limits
 
-The bootstrap remains the default startup scene. The standalone movement, interaction and rendering scenes use temporary development geometry and UI. The artistic prototype is scheduled for Stage 2.1. Platform exports and renderer performance measurements remain open.
+The bootstrap remains the default startup scene. The standalone movement, interaction and rendering scenes use temporary development geometry and UI. The Stage 2.1 prototype can be run separately. It mounts an atrium and four authored study scenes in one ordinary walkable world, using a shared player and two atrium recovery markers. Covered thresholds select local lighting and fog profiles while preserving the display settings. Its typography sheet compares two licensed fonts on the outer canvas and pauses local gameplay while open. The architecture for future session navigation remains separate. Platform exports and renderer performance measurements remain open.
 
 Environment count and exact designs, real-time portal rendering, save systems, puzzle mechanics, distribution pricing, and project licensing remain open. Candidate weighting, the exact progression gates, what visit history survives the normal loop, and whether any environment state persists across revisits will be decided when the relevant systems and approved environments can be tested.
 

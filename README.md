@@ -68,6 +68,15 @@ Color quantization and distance fog start on. Ordered dithering starts off. Comp
 
 The initial walk and sprint speeds are 3.5 and 5.5 m/s. Jump height targets 0.8 m and air control defaults to 35% of ground response. The walkable slope limit is 45° with 0.25 m floor snap. Select **Player** or **Recovery** in the Godot scene tree to adjust the defaults. The bindings are under **Project → Project Settings → Input Map**.
 
+## Review the artistic prototype
+
+1. Open `scenes/development/artistic_prototype.tscn` in Godot and click **Run Current Scene**. Follow the atrium's lettered passages to **A** Familiar Unfamiliarity, **B** Impossible Monument, **C** Quiet Dream, and **D** Broken Logic. The passages connect directly. Follow the same path back or hold **R** for two seconds.
+2. Use **WASD** and the mouse, **Left Shift** to sprint and **Space** to jump. Aim at the atrium lamp from nearby and press **E** to change the shade. Press **Esc** to release the mouse, then left-click to recapture.
+3. Press **1–4** for **240p, 360p, 480p, Native**. **Q**, **T**, and **G** toggle quantization, dithering, and fog. Compare the framing and surface joins while walking and turning, especially the tiled annex, monument overlook, window frame, and tilted frames.
+4. Press **Tab** for the side-by-side typography specimen. Try every preset and resize the window. **Tab** or **Esc** returns to the study. A fall returns you to the atrium through the recovery fade.
+
+The atrium and studies are development scenes. The design, source palettes, and production checklist are in [ART_DIRECTION.md](ART_DIRECTION.md).
+
 ## Command-line validation
 
 Run these commands in Terminal on the development Mac.
@@ -93,10 +102,12 @@ utd_godot=/Applications/Godot.app/Contents/MacOS/Godot
 "$utd_godot" --headless --path . --script res://tests/retro_render_test.gd
 "$utd_godot" --headless --path . --scene res://scenes/development/advanced_movement_test.tscn --quit-after 30
 "$utd_godot" --headless --path . --script res://tests/advanced_movement_test.gd
+"$utd_godot" --headless --path . --scene res://scenes/development/artistic_prototype.tscn --quit-after 30
+"$utd_godot" --headless --path . --script res://tests/artistic_prototype_test.gd
 git check-ignore -v .godot/editor/project_metadata.cfg
 ```
 
-These commands import the project, parse the scripts, start all five scenes, and run the automated tests. Each test prints `PASS` on success and exits nonzero on failure. Add `--fixed-fps 30` or `--fixed-fps 144` to the player test command to repeat it at different simulated render rates. The final command confirms that Git ignores Godot's editor cache. On Windows or Linux, use the same Godot arguments with the path to your installed Godot executable. [Godot command-line reference](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html)
+These commands import the project, parse the scripts, start all six scenes, and run the automated tests. Each test prints `PASS` on success and exits nonzero on failure. Add `--fixed-fps 30` or `--fixed-fps 144` to the player test command to repeat it at different simulated render rates. The final command confirms that Git ignores Godot's editor cache. On Windows or Linux, use the same Godot arguments with the path to your installed Godot executable. [Godot command-line reference](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html)
 
 To exercise the actual GPU, run the following in the same terminal. The test opens a window, compares output sizes and interaction behavior, checks the exact four-color result, and saves PNGs for inspection. Keep the game window in focus during the test.
 
@@ -104,12 +115,13 @@ To exercise the actual GPU, run the following in the same terminal. The test ope
 utd_captures=$(mktemp -d)
 "$utd_godot" --path . --script res://tests/retro_render_test.gd -- "$utd_captures"
 "$utd_godot" --path . --script res://tests/advanced_movement_test.gd -- "$utd_captures"
+"$utd_godot" --path . --fixed-fps 60 --script res://tests/artistic_prototype_test.gd -- "$utd_captures"
 open "$utd_captures"
 ```
 
 ## Renderer
 
-The project uses Godot's **Compatibility** renderer (`gl_compatibility`). It supports core 3D features and a broad range of desktop hardware, which suits the game's low-poly geometry and lightweight performance goals across macOS, Linux, and Windows. The rendering lab presents a separately sized 3D world with nearest filtering and draws the HUD at window resolution. Stage 2.1 will establish the artistic visual prototype. [Godot renderer overview](https://docs.godotengine.org/en/stable/tutorials/rendering/renderers.html)
+The project uses Godot's **Compatibility** renderer (`gl_compatibility`). It supports core 3D features and a broad range of desktop hardware, which suits the game's low-poly geometry and lightweight performance goals across macOS, Linux, and Windows. The rendering lab presents a separately sized 3D world with nearest filtering and draws the HUD at window resolution. The Stage 2.1 prototype uses the same display for its four visual studies and clean typography comparison. [Godot renderer overview](https://docs.godotengine.org/en/stable/tutorials/rendering/renderers.html)
 
 ## Project layout
 
@@ -123,7 +135,8 @@ The project uses Godot's **Compatibility** renderer (`gl_compatibility`). It sup
 - `scenes/development/retro_render_test.tscn` exercises rendering, resizing, and interaction.
 - `scenes/shared/recovery/` contains the per-environment policy and screen overlay.
 - `scenes/development/advanced_movement_test.tscn` exercises sprinting, jumps, ramps, recovery, and the approved rendering defaults.
-- `tests/` contains the bootstrap, movement, interaction, development UI layout, retro rendering, and advanced movement checks.
+- `scenes/development/artistic_prototype.tscn` assembles the four Stage 2.1 studies, with library assets under `assets/art_prototype/`.
+- `tests/` contains the bootstrap, movement, interaction, development UI layout, retro rendering, advanced movement, and artistic prototype checks.
 - The root Markdown files hold the architecture, design, roadmap, development standards, and third-party notices.
 
-`main` starts from the approved Stage 0 foundation. Stage 1 work is on `utd-stage-1`. The owner approved Stage 1.2 and its readability refinement and manually reviewed and approved Stage 1.3. Stage 1.4 is ready for owner playtesting. Stage 2.1 requires explicit owner approval.
+`main` starts from the approved Stage 0 foundation. Stage 1 work is on `utd-stage-1`. The owner approved Stage 1.2 and its readability refinement and manually reviewed and approved Stage 1.3. The owner manually playtested and explicitly approved Stage 1.4. Stage 2.1 awaits the owner’s artistic review and approval.

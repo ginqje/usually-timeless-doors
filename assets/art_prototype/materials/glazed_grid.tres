@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art_prototype/textures/glazed_grid.png" id="1"]
+
+[resource]
+albedo_color = Color(1.0000000, 1.0000000, 1.0000000, 1)
+roughness = 0.91
+albedo_texture = ExtResource("1")
+texture_filter = 2
+uv1_triplanar = true
+uv1_scale = Vector3(0.75, 0.75, 0.75)
