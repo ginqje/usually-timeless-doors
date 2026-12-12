@@ -107,3 +107,19 @@ Environment count and exact designs, real-time portal rendering, save systems, p
 ## Future release packaging
 
 Stage 11.1 will configure separate export packages for macOS, Windows, and Linux, each with an appropriate custom application icon. Stage 11.2 covers platform compatibility and independent playtesting. The remaining stages cover GitHub release presentation and downloads, itch.io and promotional materials, and publication of v1.0.0. Additional architectures and Steam Deck compatibility are future evaluations.
+
+## Stage 2.1 motion diagnosis and typography
+
+Run `tests/atrium_motion_capture.gd` graphically with an existing absolute output directory after `--`. Its 32 poses translate and rotate toward the same A-entrance return face. Replay the same path on both revisions. Native with quantization and fog is the control. Each other run changes one variable: 360p, quantization off, fog off, directional shadows off, or a 0.2 m near plane. The normal camera range is 0.05–110 m here. Inspect the center patch separately from moving silhouette and shadow edges.
+
+From the project directory on the Mac, run:
+
+```sh
+utd_frames=$(mktemp -d)
+/Applications/Godot.app/Contents/MacOS/Godot --path . --fixed-fps 60 --script res://tests/atrium_motion_capture.gd -- "$utd_frames"
+open "$utd_frames"
+```
+
+On the M4 baseline the center pixel alternated between the two material families 10 times at Native, 16 at 360p, and 10, 10, 10 and 12 times in the remaining conditions respectively. Classification uses the gap between the two observed red-channel ranges (threshold 120 of 255). After the geometry correction all six runs stayed on cream. Both competing surfaces were untextured. Neither mip selection nor shadows are needed for this reproduction. The experiment does not isolate every possible distant alias or legacy-scene artifact.
+
+Use `scenes/ui/primary_typography.tres` on UI roots and standalone labels. The scene-owned theme loads after font import and inherits existing per-control font sizes. The comparison sheet supplies explicit specimen overrides. Place all interface text on the window canvas.

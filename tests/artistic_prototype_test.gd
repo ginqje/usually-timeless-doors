@@ -57,14 +57,24 @@ func _run() -> void:
 		and _display.environment.fog_enabled and _display.profile.color_levels == 32, "approved effects")
 	for marker in _scene.recovery.safe_points:
 		_expect(_player.recovery_pose_is_clear(marker.global_transform), "usable recovery marker " + marker.name)
+	_check_entrance_joins()
 	await _capture("atrium")
+	if _graphical and not _capture_path.is_empty():
+		_place(Vector3(0.8, 0.06, -4.5), 0.0, -8.0)
+		_key(KEY_W, true)
+		for frame in range(90):
+			_rig.rotation_degrees.y = lerpf(-40.0, 18.0, frame / 89.0)
+			await _capture("motion_atrium_%03d" % frame)
+		_key(KEY_W, false)
 
 	_place(Vector3(-1.4, 0.06, -1.12), 0.0, 0.0)
 	await _ticks(8)
 	var prompt := _scene.get_node("Indicator/Prompt") as Label
 	var ray := _rig.get_node("Camera3D/InteractionRay") as InteractionRay
+	_expect(prompt.get_theme_font("font") == TYPE_COMPARE.PIXEL_OPERATOR, "primary interface uses Pixel Operator")
 	_expect(prompt.visible and prompt.text == "[E] Change lamp color",
 		"lamp prompt through camera ray at %s, collider %s" % [_player.position, ray.get_collider()])
+	await _capture("pixel_operator_prompt")
 	var use_lamp := InputEventKey.new()
 	use_lamp.keycode = KEY_E
 	use_lamp.pressed = true
@@ -102,6 +112,13 @@ func _run() -> void:
 		_expect(_scene._zone == index + 1 and _player.is_on_floor(), "floor and light zone for " + shot[0])
 		await _capture(shot[1])
 		if _graphical and not _capture_path.is_empty():
+			_display.profile.preset = RetroProfile.Preset.NATIVE
+			_display.refresh()
+			await _ticks(3)
+			await _capture(shot[1] + "_native")
+			_display.profile.preset = RetroProfile.Preset.MEDIUM_360
+			_display.refresh()
+		if _graphical and not _capture_path.is_empty():
 			# Record consecutive rendered frames as the camera translates and turns.
 			var sweep_start := _player.position
 			_key(KEY_W, true)
@@ -133,6 +150,18 @@ func _run() -> void:
 	if _failures == 0:
 		print("PASS: Artistic prototype startup, traversal, interaction, recovery, four presets and two-font layout. GPU: ", _graphical)
 	quit(0 if _failures == 0 else 1)
+
+
+func _check_entrance_joins() -> void:
+	var atrium := _display.world.get_node("Atrium")
+	for entry in ["PassageA", "PassageB", "PassageC", "PassageD"]:
+		var passage := atrium.get_node(entry)
+		for side in ["Left", "Right"]:
+			var wall := passage.get_node(side + "TunnelWall") as CSGBox3D
+			var screen := passage.get_node(side + "Screen") as CSGBox3D
+			var wall_end := wall.position.z + wall.size.z * 0.5
+			var screen_start := screen.position.z - screen.size.z * 0.5
+			_expect(is_equal_approx(wall_end, screen_start), "%s %s wall meets its screen at one edge" % [entry, side])
 
 
 func _check_type_and_presets() -> void:

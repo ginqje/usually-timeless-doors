@@ -72,10 +72,10 @@ The initial walk and sprint speeds are 3.5 and 5.5 m/s. Jump height targets 0.8 
 
 1. Open `scenes/development/artistic_prototype.tscn` in Godot and click **Run Current Scene**. Follow the atrium's lettered passages to **A** Familiar Unfamiliarity, **B** Impossible Monument, **C** Quiet Dream, and **D** Broken Logic. The passages connect directly. Follow the same path back or hold **R** for two seconds.
 2. Use **WASD** and the mouse, **Left Shift** to sprint and **Space** to jump. Aim at the atrium lamp from nearby and press **E** to change the shade. Press **Esc** to release the mouse, then left-click to recapture.
-3. Press **1–4** for **240p, 360p, 480p, Native**. **Q**, **T**, and **G** toggle quantization, dithering, and fog. Compare the framing and surface joins while walking and turning, especially the tiled annex, monument overlook, window frame, and tilted frames.
-4. Press **Tab** for the side-by-side typography specimen. Try every preset and resize the window. **Tab** or **Esc** returns to the study. A fall returns you to the atrium through the recovery fade.
+3. Press **1–4** for **240p, 360p, 480p, Native**. **Q**, **T**, and **G** toggle quantization, dithering, and fog. Compare the framing and surface joins while walking and turning, especially the atrium entrance returns, growing clotheslines, folding rulers, window frame, and tilted frames.
+4. Press **Tab** for the Pixel Operator / VT323 development specimen (Pixel Operator is the primary font). Try every preset and resize the window. **Tab** or **Esc** returns to the study. A fall returns you to the atrium through the recovery fade.
 
-The atrium and studies are development scenes. The design, source palettes, and production checklist are in [ART_DIRECTION.md](ART_DIRECTION.md).
+For the entrance regression, select Native with **4**, keep quantization and fog on and dithering off, then move sideways and turn toward the inside side wall just past the brass jamb. The repeatable camera capture command is in the architecture guide. The atrium and studies are development scenes. The design, source palettes, and production checklist are in [ART_DIRECTION.md](ART_DIRECTION.md).
 
 ## Command-line validation
 
@@ -139,4 +139,4 @@ The project uses Godot's **Compatibility** renderer (`gl_compatibility`). It sup
 - `tests/` contains the bootstrap, movement, interaction, development UI layout, retro rendering, advanced movement, and artistic prototype checks.
 - The root Markdown files hold the architecture, design, roadmap, development standards, and third-party notices.
 
-`main` starts from the approved Stage 0 foundation. Stage 1 work is on `utd-stage-1`. The owner approved Stage 1.2 and its readability refinement and manually reviewed and approved Stage 1.3. The owner manually playtested and explicitly approved Stage 1.4. Stage 2.1 awaits the owner’s artistic review and approval.
+`main` starts from the approved Stage 0 foundation. Stage 1 work is on `utd-stage-1`. The owner approved Stage 1.2 and its readability refinement and manually reviewed and approved Stage 1.3. The owner manually playtested and explicitly approved Stage 1.4. The owner reviewed the initial Stage 2.1 prototype. The revised studies await final artistic approval.

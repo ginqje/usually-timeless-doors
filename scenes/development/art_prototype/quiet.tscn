@@ -4,7 +4,7 @@
 [ext_resource type="Material" path="res://assets/art_prototype/materials/iris.tres" id="iris"]
 
 [sub_resource type="StandardMaterial3D" id="field"]
-albedo_color = Color(0.5803922, 0.6784314, 0.6196078, 1)
+albedo_color = Color(0.537255, 0.717647, 0.619608, 1)
 roughness = 0.92
 
 [sub_resource type="StandardMaterial3D" id="pearl"]
@@ -16,7 +16,7 @@ albedo_color = Color(0.6627451, 0.6039216, 0.7176471, 1)
 roughness = 0.92
 
 [sub_resource type="StandardMaterial3D" id="salmon"]
-albedo_color = Color(0.7921569, 0.5568627, 0.5215686, 1)
+albedo_color = Color(0.909804, 0.521569, 0.501961, 1)
 roughness = 0.92
 
 [sub_resource type="StandardMaterial3D" id="mist"]
@@ -137,3 +137,11 @@ size = Vector3(1.32, 0.16, 0.71)
 material = SubResource("shadow")
 rotation = Vector3(0, 0.3490659, 0)
 use_collision = true
+
+[node name="WindowSun" type="CSGCylinder3D" parent="."]
+position = Vector3(-4, 4, -18)
+rotation = Vector3(1.5708, 0, 0)
+radius = 1.22
+height = 0.18
+sides = 26
+material = ExtResource("opal")

@@ -1,8 +1,11 @@
 [gd_scene format=3]
 
+[ext_resource type="Theme" path="res://scenes/ui/primary_typography.tres" id="primary"]
+
 [ext_resource type="Script" path="res://scenes/development/art_prototype/type_compare.gd" id="1"]
 
 [node name="Typography" type="Control"]
+theme = ExtResource("primary")
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2

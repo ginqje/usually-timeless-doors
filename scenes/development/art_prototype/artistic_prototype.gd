@@ -12,8 +12,8 @@ const LIGHTS := [
 	preload("res://scenes/development/art_prototype/quiet_light.tres"),
 	preload("res://scenes/development/art_prototype/broken_light.tres"),
 ]
-const SUN_COLORS := [Color("#edded0"), Color("#f6e0a7"), Color("#bbc8f4"), Color("#ffe7d4"), Color("#e4af9a")]
-const SUN_ENERGIES := [0.6, 0.19, 0.83, 0.47, 0.44]
+const SUN_COLORS := [Color("#edded0"), Color("#fff1c6"), Color("#ffe4cf"), Color("#ffe7d4"), Color("#e4af9a")]
+const SUN_ENERGIES := [0.6, 0.56, 0.60, 0.47, 0.44]
 const SUN_ANGLES := [
 	Vector3(-41, -31, 0), Vector3(-56, -21, 0), Vector3(-27, -43, 0),
 	Vector3(-29, 148, 0), Vector3(-48, 37, 0),

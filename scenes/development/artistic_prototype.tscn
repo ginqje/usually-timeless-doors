@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Theme" path="res://scenes/ui/primary_typography.tres" id="primary"]
+
 [ext_resource type="Script" path="res://scenes/development/art_prototype/artistic_prototype.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/shared/rendering/retro_display.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/development/art_prototype/atrium.tscn" id="3"]
@@ -101,6 +103,7 @@ position = Vector3(2.2, 0.08, 3.9)
 theme_override_font_sizes/font_size = 21
 
 [node name="Controls" type="Label" parent="Indicator"]
+theme = ExtResource("primary")
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0

@@ -1,0 +1,313 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="lemon"]
+albedo_color = Color(0.909804, 0.862745, 0.329412, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="rose"]
+albedo_color = Color(0.909804, 0.341176, 0.552941, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="ink"]
+albedo_color = Color(0.203922, 0.152941, 0.250980, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="cyan"]
+albedo_color = Color(0.274510, 0.776471, 0.772549, 1)
+roughness = 0.92
+
+[node name="FoldingRule" type="Node3D"]
+
+[node name="Link0" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+rotation = Vector3(0, 0, 0.855211)
+
+[node name="Rule" type="CSGBox3D" parent="Link0"]
+position = Vector3(1.725, 0, 0)
+size = Vector3(3.45, 0.58, 0.2)
+material = SubResource("lemon")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Tick1" type="CSGBox3D" parent="Link0"]
+position = Vector3(0.2875, 0.22, 0.113)
+size = Vector3(0.045, 0.14, 0.026)
+material = SubResource("ink")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Tick2" type="CSGBox3D" parent="Link0"]
+position = Vector3(0.575, 0.22, 0.113)
+size = Vector3(0.045, 0.14, 0.026)
+material = SubResource("ink")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Tick3" type="CSGBox3D" parent="Link0"]
+position = Vector3(0.8625, 0.15, 0.113)
+size = Vector3(0.045, 0.28, 0.026)
+material = SubResource("ink")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Tick4" type="CSGBox3D" parent="Link0"]
+position = Vector3(1.15, 0.22, 0.113)
+size = Vector3(0.045, 0.14, 0.026)
+material = SubResource("ink")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Tick5" type="CSGBox3D" parent="Link0"]
+position = Vector3(1.4375, 0.22, 0.113)
+size = Vector3(0.045, 0.14, 0.026)
+material = SubResource("ink")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Tick6" type="CSGBox3D" parent="Link0"]
+position = Vector3(1.725, 0.15, 0.113)
+size = Vector3(0.045, 0.28, 0.026)
+material = SubResource("ink")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Tick7" type="CSGBox3D" parent="Link0"]
+position = Vector3(2.0125, 0.22, 0.113)
+size = Vector3(0.045, 0.14, 0.026)
+material = SubResource("ink")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Tick8" type="CSGBox3D" parent="Link0"]
+position = Vector3(2.3, 0.22, 0.113)
+size = Vector3(0.045, 0.14, 0.026)
+material = SubResource("ink")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Tick9" type="CSGBox3D" parent="Link0"]
+position = Vector3(2.5875, 0.15, 0.113)
+size = Vector3(0.045, 0.28, 0.026)
+material = SubResource("ink")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Tick10" type="CSGBox3D" parent="Link0"]
+position = Vector3(2.875, 0.22, 0.113)
+size = Vector3(0.045, 0.14, 0.026)
+material = SubResource("ink")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Tick11" type="CSGBox3D" parent="Link0"]
+position = Vector3(3.1625, 0.22, 0.113)
+size = Vector3(0.045, 0.14, 0.026)
+material = SubResource("ink")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Pivot" type="CSGCylinder3D" parent="Link0"]
+position = Vector3(0, 0, 0.1)
+radius = 0.2
+height = 0.12
+sides = 24
+smooth_faces = false
+material = SubResource("cyan")
+rotation = Vector3(1.5708, 0, 0)
+use_collision = true
+
+[node name="Link1" type="Node3D" parent="."]
+position = Vector3(2.2634, 2.60375, -0.23)
+rotation = Vector3(0, 0, -0.418879)
+
+[node name="Rule" type="CSGBox3D" parent="Link1"]
+position = Vector3(2.05, 0, 0)
+size = Vector3(4.1, 0.58, 0.2)
+material = SubResource("rose")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Tick1" type="CSGBox3D" parent="Link1"]
+position = Vector3(0.341667, 0.22, 0.113)
+size = Vector3(0.045, 0.14, 0.026)
+material = SubResource("ink")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Tick2" type="CSGBox3D" parent="Link1"]
+position = Vector3(0.683333, 0.22, 0.113)
+size = Vector3(0.045, 0.14, 0.026)
+material = SubResource("ink")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Tick3" type="CSGBox3D" parent="Link1"]
+position = Vector3(1.025, 0.15, 0.113)
+size = Vector3(0.045, 0.28, 0.026)
+material = SubResource("ink")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Tick4" type="CSGBox3D" parent="Link1"]
+position = Vector3(1.36667, 0.22, 0.113)
+size = Vector3(0.045, 0.14, 0.026)
+material = SubResource("ink")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Tick5" type="CSGBox3D" parent="Link1"]
+position = Vector3(1.70833, 0.22, 0.113)
+size = Vector3(0.045, 0.14, 0.026)
+material = SubResource("ink")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Tick6" type="CSGBox3D" parent="Link1"]
+position = Vector3(2.05, 0.15, 0.113)
+size = Vector3(0.045, 0.28, 0.026)
+material = SubResource("ink")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Tick7" type="CSGBox3D" parent="Link1"]
+position = Vector3(2.39167, 0.22, 0.113)
+size = Vector3(0.045, 0.14, 0.026)
+material = SubResource("ink")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Tick8" type="CSGBox3D" parent="Link1"]
+position = Vector3(2.73333, 0.22, 0.113)
+size = Vector3(0.045, 0.14, 0.026)
+material = SubResource("ink")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Tick9" type="CSGBox3D" parent="Link1"]
+position = Vector3(3.075, 0.15, 0.113)
+size = Vector3(0.045, 0.28, 0.026)
+material = SubResource("ink")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Tick10" type="CSGBox3D" parent="Link1"]
+position = Vector3(3.41667, 0.22, 0.113)
+size = Vector3(0.045, 0.14, 0.026)
+material = SubResource("ink")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Tick11" type="CSGBox3D" parent="Link1"]
+position = Vector3(3.75833, 0.22, 0.113)
+size = Vector3(0.045, 0.14, 0.026)
+material = SubResource("ink")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Pivot" type="CSGCylinder3D" parent="Link1"]
+position = Vector3(0, 0, 0.1)
+radius = 0.2
+height = 0.12
+sides = 24
+smooth_faces = false
+material = SubResource("cyan")
+rotation = Vector3(1.5708, 0, 0)
+use_collision = true
+
+[node name="Link2" type="Node3D" parent="."]
+position = Vector3(6.00894, 0.936128, -0.46)
+rotation = Vector3(0, 0, 1.3439)
+
+[node name="Rule" type="CSGBox3D" parent="Link2"]
+position = Vector3(1.225, 0, 0)
+size = Vector3(2.45, 0.58, 0.2)
+material = SubResource("lemon")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Tick1" type="CSGBox3D" parent="Link2"]
+position = Vector3(0.204167, 0.22, 0.113)
+size = Vector3(0.045, 0.14, 0.026)
+material = SubResource("ink")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Tick2" type="CSGBox3D" parent="Link2"]
+position = Vector3(0.408333, 0.22, 0.113)
+size = Vector3(0.045, 0.14, 0.026)
+material = SubResource("ink")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Tick3" type="CSGBox3D" parent="Link2"]
+position = Vector3(0.6125, 0.15, 0.113)
+size = Vector3(0.045, 0.28, 0.026)
+material = SubResource("ink")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Tick4" type="CSGBox3D" parent="Link2"]
+position = Vector3(0.816667, 0.22, 0.113)
+size = Vector3(0.045, 0.14, 0.026)
+material = SubResource("ink")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Tick5" type="CSGBox3D" parent="Link2"]
+position = Vector3(1.02083, 0.22, 0.113)
+size = Vector3(0.045, 0.14, 0.026)
+material = SubResource("ink")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Tick6" type="CSGBox3D" parent="Link2"]
+position = Vector3(1.225, 0.15, 0.113)
+size = Vector3(0.045, 0.28, 0.026)
+material = SubResource("ink")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Tick7" type="CSGBox3D" parent="Link2"]
+position = Vector3(1.42917, 0.22, 0.113)
+size = Vector3(0.045, 0.14, 0.026)
+material = SubResource("ink")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Tick8" type="CSGBox3D" parent="Link2"]
+position = Vector3(1.63333, 0.22, 0.113)
+size = Vector3(0.045, 0.14, 0.026)
+material = SubResource("ink")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Tick9" type="CSGBox3D" parent="Link2"]
+position = Vector3(1.8375, 0.15, 0.113)
+size = Vector3(0.045, 0.28, 0.026)
+material = SubResource("ink")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Tick10" type="CSGBox3D" parent="Link2"]
+position = Vector3(2.04167, 0.22, 0.113)
+size = Vector3(0.045, 0.14, 0.026)
+material = SubResource("ink")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Tick11" type="CSGBox3D" parent="Link2"]
+position = Vector3(2.24583, 0.22, 0.113)
+size = Vector3(0.045, 0.14, 0.026)
+material = SubResource("ink")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Pivot" type="CSGCylinder3D" parent="Link2"]
+position = Vector3(0, 0, 0.1)
+radius = 0.2
+height = 0.12
+sides = 24
+smooth_faces = false
+material = SubResource("cyan")
+rotation = Vector3(1.5708, 0, 0)
+use_collision = true

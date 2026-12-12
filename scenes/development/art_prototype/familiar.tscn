@@ -1,244 +1,338 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://assets/art_prototype/materials/glazed_grid.tres" id="glazed_grid"]
-[ext_resource type="Material" path="res://assets/art_prototype/materials/brass.tres" id="brass"]
-[ext_resource type="Material" path="res://assets/art_prototype/materials/opal.tres" id="opal"]
+[sub_resource type="StandardMaterial3D" id="grass"]
+albedo_color = Color(0.231373, 0.588235, 0.435294, 1)
+roughness = 0.92
 
-[sub_resource type="StandardMaterial3D" id="moss"]
-albedo_color = Color(0.3960784, 0.4901961, 0.3960784, 1)
+[sub_resource type="StandardMaterial3D" id="pole"]
+albedo_color = Color(0.282353, 0.203922, 0.282353, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="line"]
+albedo_color = Color(0.349020, 0.235294, 0.321569, 1)
 roughness = 0.92
 
 [sub_resource type="StandardMaterial3D" id="cream"]
-albedo_color = Color(0.8117647, 0.8274510, 0.7058824, 1)
+albedo_color = Color(1.000000, 0.890196, 0.690196, 1)
 roughness = 0.92
 
-[sub_resource type="StandardMaterial3D" id="ink"]
-albedo_color = Color(0.2078431, 0.2901961, 0.2784314, 1)
+[sub_resource type="StandardMaterial3D" id="pink"]
+albedo_color = Color(0.917647, 0.333333, 0.490196, 1)
 roughness = 0.92
 
-[sub_resource type="StandardMaterial3D" id="mint"]
-albedo_color = Color(0.5294118, 0.6078431, 0.5098039, 1)
+[sub_resource type="StandardMaterial3D" id="stripe"]
+albedo_color = Color(0.439216, 0.247059, 0.513725, 1)
 roughness = 0.92
 
-[sub_resource type="StandardMaterial3D" id="seat"]
-albedo_color = Color(0.5921569, 0.4980392, 0.3372549, 1)
+[sub_resource type="StandardMaterial3D" id="peg"]
+albedo_color = Color(0.913725, 0.709804, 0.274510, 1)
 roughness = 0.92
 
 [node name="FamiliarUnfamiliarity" type="Node3D"]
 
-[node name="Linoleum" type="CSGBox3D" parent="."]
-position = Vector3(0, -0.3, -10)
-size = Vector3(14, 0.6, 20)
-material = SubResource("mint")
-use_collision = true
-
-[node name="Clerestory" type="CSGBox3D" parent="."]
-position = Vector3(0, 4.65, -10)
-size = Vector3(14, 0.6, 20)
-material = SubResource("cream")
-use_collision = true
-
-[node name="LeftWainscot" type="CSGBox3D" parent="."]
-position = Vector3(-7.2, 1.1, -10)
-size = Vector3(0.4, 2.2, 20)
-material = ExtResource("glazed_grid")
-use_collision = true
-
-[node name="LeftUpper" type="CSGBox3D" parent="."]
-position = Vector3(-7.2, 3.3, -10)
-size = Vector3(0.4, 2.2, 20)
-material = SubResource("moss")
-use_collision = true
-
-[node name="LeftEntrance" type="CSGBox3D" parent="."]
-position = Vector3(-4.66, 2.2, 0.2)
-size = Vector3(4.68, 4.4, 0.4)
-material = SubResource("moss")
-use_collision = true
-
-[node name="RightWainscot" type="CSGBox3D" parent="."]
-position = Vector3(7.2, 1.1, -10)
-size = Vector3(0.4, 2.2, 20)
-material = ExtResource("glazed_grid")
-use_collision = true
-
-[node name="RightUpper" type="CSGBox3D" parent="."]
-position = Vector3(7.2, 3.3, -10)
-size = Vector3(0.4, 2.2, 20)
-material = SubResource("moss")
-use_collision = true
-
-[node name="RightEntrance" type="CSGBox3D" parent="."]
-position = Vector3(4.66, 2.2, 0.2)
-size = Vector3(4.68, 4.4, 0.4)
-material = SubResource("moss")
-use_collision = true
-
-[node name="EntranceLintel" type="CSGBox3D" parent="."]
-position = Vector3(0, 3.67, 0.2)
-size = Vector3(4.64, 1.46, 0.4)
-material = SubResource("cream")
-use_collision = true
-
-[node name="BackWall" type="CSGBox3D" parent="."]
-position = Vector3(0, 2.2, -20.2)
-size = Vector3(14.8, 4.4, 0.4)
-material = SubResource("moss")
-use_collision = true
-
-[node name="BookingCounter" type="CSGBox3D" parent="."]
-position = Vector3(1, 1.2, -14.8)
-size = Vector3(9, 2.4, 0.5)
-material = ExtResource("glazed_grid")
-use_collision = true
-
-[node name="CounterCap" type="CSGBox3D" parent="."]
-position = Vector3(1, 2.47, -14.8)
-size = Vector3(9.4, 0.14, 0.72)
-material = SubResource("ink")
-use_collision = true
-
-[node name="HighLeft" type="CSGBox3D" parent="."]
-position = Vector3(-2.8, 3, -14.8)
-size = Vector3(1.4, 0.9, 0.5)
-material = SubResource("cream")
-
-[node name="HighRight" type="CSGBox3D" parent="."]
-position = Vector3(4.7, 3, -14.8)
-size = Vector3(1.6, 0.9, 0.5)
-material = SubResource("cream")
-
-[node name="GlowingTransom" type="CSGBox3D" parent="."]
-position = Vector3(1, 3.8, -14.8)
-size = Vector3(9, 0.62, 0.3)
-material = ExtResource("opal")
-
-[node name="SeatPedestal0" type="CSGBox3D" parent="."]
-position = Vector3(-4.25, 0.19, -5.2)
-size = Vector3(0.52, 0.38, 1.26)
-material = SubResource("ink")
-use_collision = true
-
-[node name="Seat0" type="CSGBox3D" parent="."]
-position = Vector3(-4.25, 0.455, -5.2)
-size = Vector3(1.25, 0.15, 1.32)
-material = SubResource("seat")
-use_collision = true
-
-[node name="Backrest0" type="CSGBox3D" parent="."]
-position = Vector3(-4.8, 0.8, -5.2)
-size = Vector3(0.16, 0.54, 1.32)
-material = SubResource("moss")
-use_collision = true
-
-[node name="SeatPedestal1" type="CSGBox3D" parent="."]
-position = Vector3(-4.25, 0.19, -7)
-size = Vector3(0.52, 0.38, 1.26)
-material = SubResource("ink")
-use_collision = true
-
-[node name="Seat1" type="CSGBox3D" parent="."]
-position = Vector3(-4.25, 0.455, -7)
-size = Vector3(1.25, 0.15, 1.32)
-material = SubResource("seat")
-use_collision = true
-
-[node name="Backrest1" type="CSGBox3D" parent="."]
-position = Vector3(-4.8, 0.8, -7)
-size = Vector3(0.16, 0.54, 1.32)
-material = SubResource("moss")
-use_collision = true
-
-[node name="SeatPedestal2" type="CSGBox3D" parent="."]
-position = Vector3(-4.25, 0.36, -8.8)
-size = Vector3(0.52, 0.72, 1.26)
-material = SubResource("ink")
-use_collision = true
-
-[node name="Seat2" type="CSGBox3D" parent="."]
-position = Vector3(-4.25, 0.795, -8.8)
-size = Vector3(1.25, 0.15, 1.32)
-material = SubResource("seat")
-use_collision = true
-
-[node name="Backrest2" type="CSGBox3D" parent="."]
-position = Vector3(-4.8, 1.14, -8.8)
-size = Vector3(0.16, 0.54, 1.32)
-material = SubResource("moss")
-use_collision = true
-
-[node name="CeilingFixture0" type="CSGBox3D" parent="."]
-position = Vector3(0, 4.27, -3)
-size = Vector3(6.2, 0.26, 0.29)
-material = SubResource("cream")
-
-[node name="Diffuser0" type="CSGBox3D" parent="."]
-position = Vector3(0, 4.1, -3)
-size = Vector3(5.85, 0.08, 0.19)
-material = ExtResource("opal")
-
-[node name="Bounce0" type="OmniLight3D" parent="."]
-position = Vector3(0, 3.68, -3)
-light_color = Color(1.0000000, 0.8745098, 0.6705882, 1)
-light_energy = 0.64
-omni_range = 9.5
-omni_attenuation = 1.1
-
-[node name="CeilingFixture1" type="CSGBox3D" parent="."]
-position = Vector3(0, 4.27, -9.5)
-size = Vector3(6.2, 0.26, 0.29)
-material = SubResource("cream")
-
-[node name="Diffuser1" type="CSGBox3D" parent="."]
-position = Vector3(0, 4.1, -9.5)
-size = Vector3(5.85, 0.08, 0.19)
-material = ExtResource("opal")
-
-[node name="Bounce1" type="OmniLight3D" parent="."]
-position = Vector3(0, 3.68, -9.5)
-light_color = Color(1.0000000, 0.8745098, 0.6705882, 1)
-light_energy = 0.64
-omni_range = 9.5
-omni_attenuation = 1.1
-
-[node name="CeilingFixture2" type="CSGBox3D" parent="."]
-position = Vector3(0, 4.27, -16)
-size = Vector3(6.2, 0.26, 0.29)
-material = SubResource("cream")
-
-[node name="Diffuser2" type="CSGBox3D" parent="."]
-position = Vector3(0, 4.1, -16)
-size = Vector3(5.85, 0.08, 0.19)
-material = ExtResource("opal")
-
-[node name="Bounce2" type="OmniLight3D" parent="."]
-position = Vector3(0, 3.68, -16)
-light_color = Color(1.0000000, 0.8745098, 0.6705882, 1)
-light_energy = 0.64
-omni_range = 9.5
-omni_attenuation = 1.1
-
-[node name="ServiceHatchOne" type="CSGBox3D" parent="."]
-position = Vector3(-1.8, 3.04, -15.07)
-size = Vector3(1.9, 0.87, 0.28)
-material = SubResource("ink")
-
-[node name="ServiceHatchTwo" type="CSGBox3D" parent="."]
-position = Vector3(0.56, 3.04, -15.07)
-size = Vector3(1.88, 0.87, 0.28)
-material = SubResource("ink")
-
-[node name="RaisedServiceHatch" type="CSGBox3D" parent="."]
-position = Vector3(2.90, 3.31, -14.92)
-size = Vector3(1.65, 0.82, 0.30)
-material = SubResource("ink")
-
-[node name="AnnexNumber" type="Label3D" parent="."]
-position = Vector3(3.6, 2.98, -14.53)
+[node name="Lawn" type="CSGBox3D" parent="."]
+position = Vector3(0, -0.32, -13)
+size = Vector3(19, 0.64, 26)
+material = SubResource("grass")
 rotation = Vector3(0, 0, 0)
-pixel_size = 0.012
-modulate = Color(0.1960784, 0.2941176, 0.2627451, 1)
-outline_size = 0
-font_size = 48
-text = "07"
-shaded = false
+use_collision = true
+
+[node name="Line1" type="Node3D" parent="."]
+position = Vector3(-3.35, 0, -6)
+rotation = Vector3(0, 0.07, 0)
+
+[node name="Left" type="CSGCylinder3D" parent="Line1"]
+position = Vector3(-2.5, 1.6, 0)
+radius = 0.085
+height = 3.2
+sides = 24
+smooth_faces = false
+material = SubResource("pole")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Right" type="CSGCylinder3D" parent="Line1"]
+position = Vector3(2.5, 1.6, 0)
+radius = 0.085
+height = 3.2
+sides = 24
+smooth_faces = false
+material = SubResource("pole")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Cord" type="CSGBox3D" parent="Line1"]
+position = Vector3(0, 3.2, 0)
+size = Vector3(5, 0.055, 0.055)
+material = SubResource("line")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Linen0" type="CSGPolygon3D" parent="Line1"]
+position = Vector3(-0.95, 1.85, 0)
+rotation = Vector3(1.5708, 0, 0)
+polygon = PackedVector2Array(-1, 0, -0.36, 0.2, 0.32, -0.09, 1, 0.08, 1, 0.14, 0.32, -0.03, -0.36, 0.26, -1, 0.06)
+depth = 1.35
+material = SubResource("cream")
+use_collision = true
+
+[node name="Peg00" type="CSGBox3D" parent="Line1"]
+position = Vector3(-1.71, 3.265, 0.075)
+size = Vector3(0.11, 0.25, 0.16)
+material = SubResource("peg")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Peg01" type="CSGBox3D" parent="Line1"]
+position = Vector3(-0.19, 3.265, 0.075)
+size = Vector3(0.11, 0.25, 0.16)
+material = SubResource("peg")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Linen1" type="CSGPolygon3D" parent="Line1"]
+position = Vector3(1.15, 2.174, 0)
+rotation = Vector3(1.5708, 0, 0)
+polygon = PackedVector2Array(-0.65, 0, -0.234, 0.2, 0.208, -0.09, 0.65, 0.08, 0.65, 0.14, 0.208, -0.03, -0.234, 0.26, -0.65, 0.06)
+depth = 1.026
+material = SubResource("pink")
+use_collision = true
+
+[node name="Peg10" type="CSGBox3D" parent="Line1"]
+position = Vector3(0.656, 3.265, 0.075)
+size = Vector3(0.11, 0.25, 0.16)
+material = SubResource("peg")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Peg11" type="CSGBox3D" parent="Line1"]
+position = Vector3(1.644, 3.265, 0.075)
+size = Vector3(0.11, 0.25, 0.16)
+material = SubResource("peg")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Line2" type="Node3D" parent="."]
+position = Vector3(2, 0, -11)
+rotation = Vector3(0, -0.07, 0)
+
+[node name="Left" type="CSGCylinder3D" parent="Line2"]
+position = Vector3(-3.8, 2, 0)
+radius = 0.11000000000000001
+height = 4.0
+sides = 24
+smooth_faces = false
+material = SubResource("pole")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Right" type="CSGCylinder3D" parent="Line2"]
+position = Vector3(3.8, 2, 0)
+radius = 0.11000000000000001
+height = 4.0
+sides = 24
+smooth_faces = false
+material = SubResource("pole")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Cord" type="CSGBox3D" parent="Line2"]
+position = Vector3(0, 4, 0)
+size = Vector3(7.6, 0.055, 0.055)
+material = SubResource("line")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Linen0" type="CSGPolygon3D" parent="Line2"]
+position = Vector3(-1.444, 1.93, 0)
+rotation = Vector3(1.5708, 0, 0)
+polygon = PackedVector2Array(-1.52, 0, -0.5472, 0.23, 0.4864, -0.09, 1.52, 0.08, 1.52, 0.14, 0.4864, -0.03, -0.5472, 0.29, -1.52, 0.06)
+depth = 2.0700000000000003
+material = SubResource("pink")
+use_collision = true
+
+[node name="Peg00" type="CSGBox3D" parent="Line2"]
+position = Vector3(-2.5992, 4.065, 0.075)
+size = Vector3(0.11, 0.25, 0.16)
+material = SubResource("peg")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Peg01" type="CSGBox3D" parent="Line2"]
+position = Vector3(-0.2888, 4.065, 0.075)
+size = Vector3(0.11, 0.25, 0.16)
+material = SubResource("peg")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Linen1" type="CSGPolygon3D" parent="Line2"]
+position = Vector3(1.748, 2.4268, 0)
+rotation = Vector3(1.5708, 0, 0)
+polygon = PackedVector2Array(-0.988, 0, -0.35568, 0.23, 0.31616, -0.09, 0.988, 0.08, 0.988, 0.14, 0.31616, -0.03, -0.35568, 0.29, -0.988, 0.06)
+depth = 1.5732000000000002
+material = SubResource("stripe")
+use_collision = true
+
+[node name="Peg10" type="CSGBox3D" parent="Line2"]
+position = Vector3(0.99712, 4.065, 0.075)
+size = Vector3(0.11, 0.25, 0.16)
+material = SubResource("peg")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Peg11" type="CSGBox3D" parent="Line2"]
+position = Vector3(2.49888, 4.065, 0.075)
+size = Vector3(0.11, 0.25, 0.16)
+material = SubResource("peg")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Line3" type="Node3D" parent="."]
+position = Vector3(-1, 0, -17)
+rotation = Vector3(0, 0.07, 0)
+
+[node name="Left" type="CSGCylinder3D" parent="Line3"]
+position = Vector3(-6, 2.6, 0)
+radius = 0.135
+height = 5.2
+sides = 24
+smooth_faces = false
+material = SubResource("pole")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Right" type="CSGCylinder3D" parent="Line3"]
+position = Vector3(6, 2.6, 0)
+radius = 0.135
+height = 5.2
+sides = 24
+smooth_faces = false
+material = SubResource("pole")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Cord" type="CSGBox3D" parent="Line3"]
+position = Vector3(0, 5.2, 0)
+size = Vector3(12, 0.055, 0.055)
+material = SubResource("line")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Linen0" type="CSGPolygon3D" parent="Line3"]
+position = Vector3(-2.28, 2.41, 0)
+rotation = Vector3(1.5708, 0, 0)
+polygon = PackedVector2Array(-2.4, 0, -0.864, 0.26, 0.768, -0.09, 2.4, 0.08, 2.4, 0.14, 0.768, -0.03, -0.864, 0.32, -2.4, 0.06)
+depth = 2.79
+material = SubResource("stripe")
+use_collision = true
+
+[node name="Peg00" type="CSGBox3D" parent="Line3"]
+position = Vector3(-4.104, 5.265, 0.075)
+size = Vector3(0.11, 0.25, 0.16)
+material = SubResource("peg")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Peg01" type="CSGBox3D" parent="Line3"]
+position = Vector3(-0.456, 5.265, 0.075)
+size = Vector3(0.11, 0.25, 0.16)
+material = SubResource("peg")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Linen1" type="CSGPolygon3D" parent="Line3"]
+position = Vector3(2.76, 3.0796, 0)
+rotation = Vector3(1.5708, 0, 0)
+polygon = PackedVector2Array(-1.56, 0, -0.5616, 0.26, 0.4992, -0.09, 1.56, 0.08, 1.56, 0.14, 0.4992, -0.03, -0.5616, 0.32, -1.56, 0.06)
+depth = 2.1204
+material = SubResource("cream")
+use_collision = true
+
+[node name="Peg10" type="CSGBox3D" parent="Line3"]
+position = Vector3(1.5744, 5.265, 0.075)
+size = Vector3(0.11, 0.25, 0.16)
+material = SubResource("peg")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Peg11" type="CSGBox3D" parent="Line3"]
+position = Vector3(3.9456, 5.265, 0.075)
+size = Vector3(0.11, 0.25, 0.16)
+material = SubResource("peg")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Line4" type="Node3D" parent="."]
+position = Vector3(1, 0, -25)
+rotation = Vector3(0, -0.07, 0)
+
+[node name="Left" type="CSGCylinder3D" parent="Line4"]
+position = Vector3(-9, 3.8, 0)
+radius = 0.16000000000000003
+height = 7.6
+sides = 24
+smooth_faces = false
+material = SubResource("pole")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Right" type="CSGCylinder3D" parent="Line4"]
+position = Vector3(9, 3.8, 0)
+radius = 0.16000000000000003
+height = 7.6
+sides = 24
+smooth_faces = false
+material = SubResource("pole")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Cord" type="CSGBox3D" parent="Line4"]
+position = Vector3(0, 7.6, 0)
+size = Vector3(18, 0.055, 0.055)
+material = SubResource("line")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Linen0" type="CSGPolygon3D" parent="Line4"]
+position = Vector3(-3.42, 4.09, 0)
+rotation = Vector3(1.5708, 0, 0)
+polygon = PackedVector2Array(-3.6, 0, -1.296, 0.29, 1.152, -0.09, 3.6, 0.08, 3.6, 0.14, 1.152, -0.03, -1.296, 0.35, -3.6, 0.06)
+depth = 3.5100000000000002
+material = SubResource("cream")
+use_collision = true
+
+[node name="Peg00" type="CSGBox3D" parent="Line4"]
+position = Vector3(-6.156, 7.665, 0.075)
+size = Vector3(0.11, 0.25, 0.16)
+material = SubResource("peg")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Peg01" type="CSGBox3D" parent="Line4"]
+position = Vector3(-0.684, 7.665, 0.075)
+size = Vector3(0.11, 0.25, 0.16)
+material = SubResource("peg")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Linen1" type="CSGPolygon3D" parent="Line4"]
+position = Vector3(4.14, 4.9324, 0)
+rotation = Vector3(1.5708, 0, 0)
+polygon = PackedVector2Array(-2.34, 0, -0.8424, 0.29, 0.7488, -0.09, 2.34, 0.08, 2.34, 0.14, 0.7488, -0.03, -0.8424, 0.35, -2.34, 0.06)
+depth = 2.6676
+material = SubResource("pink")
+use_collision = true
+
+[node name="Peg10" type="CSGBox3D" parent="Line4"]
+position = Vector3(2.3616, 7.665, 0.075)
+size = Vector3(0.11, 0.25, 0.16)
+material = SubResource("peg")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Peg11" type="CSGBox3D" parent="Line4"]
+position = Vector3(5.9184, 7.665, 0.075)
+size = Vector3(0.11, 0.25, 0.16)
+material = SubResource("peg")
+rotation = Vector3(0, 0, 0)
+use_collision = true

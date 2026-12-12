@@ -1,6 +1,9 @@
 [gd_scene format=3]
 
+[ext_resource type="Theme" path="res://scenes/ui/primary_typography.tres" id="primary"]
+
 [node name="Bootstrap" type="Control"]
+theme = ExtResource("primary")
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

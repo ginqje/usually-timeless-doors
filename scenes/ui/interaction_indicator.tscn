@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Theme" path="res://scenes/ui/primary_typography.tres" id="primary"]
+
 [ext_resource type="Script" path="res://scenes/ui/interaction_indicator.gd" id="1_indicator"]
 
 [node name="InteractionIndicator" type="CanvasLayer"]
@@ -32,6 +34,7 @@ mouse_filter = 2
 color = Color(0.98, 0.98, 0.96, 0.9)
 
 [node name="Prompt" type="Label" parent="."]
+theme = ExtResource("primary")
 visible = false
 anchor_top = 0.5
 anchor_right = 1.0

@@ -16,11 +16,11 @@ albedo_color = Color(0.8745098, 0.7411765, 0.5019608, 1)
 roughness = 0.92
 
 [sub_resource type="StandardMaterial3D" id="clay"]
-albedo_color = Color(0.7450980, 0.4705882, 0.3921569, 1)
+albedo_color = Color(0.807843, 0.407843, 0.396078, 1)
 roughness = 0.92
 
 [sub_resource type="StandardMaterial3D" id="plum"]
-albedo_color = Color(0.4627451, 0.3215686, 0.4117647, 1)
+albedo_color = Color(0.525490, 0.282353, 0.501961, 1)
 roughness = 0.92
 
 [node name="BrokenLogic" type="Node3D"]
@@ -44,7 +44,7 @@ material = SubResource("umber")
 use_collision = true
 
 [node name="LeftEntrance" type="CSGBox3D" parent="."]
-position = Vector3(-4.66, 2.4, 0.2)
+position = Vector3(-4.66, 2.4, -0.2)
 size = Vector3(4.68, 4.8, 0.4)
 material = SubResource("black")
 use_collision = true
@@ -56,7 +56,7 @@ material = SubResource("umber")
 use_collision = true
 
 [node name="RightEntrance" type="CSGBox3D" parent="."]
-position = Vector3(4.66, 2.4, 0.2)
+position = Vector3(4.66, 2.4, -0.2)
 size = Vector3(4.68, 4.8, 0.4)
 material = SubResource("black")
 use_collision = true
@@ -137,7 +137,7 @@ use_collision = true
 position = Vector3(1.4, 3.1, -19.93)
 size = Vector3(2.7, 5.9, 0.18)
 material = ExtResource("opal")
-rotation = Vector3(0, 0, -0.2268928)
+rotation = Vector3(0, 0, 0.226893)
 
 [node name="PanelMask" type="CSGBox3D" parent="."]
 position = Vector3(1, 4.7, -19.6)
