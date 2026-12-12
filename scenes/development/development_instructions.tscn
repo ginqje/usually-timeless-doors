@@ -1,6 +1,9 @@
 [gd_scene format=3]
 
+[ext_resource type="Theme" path="res://scenes/ui/primary_typography.tres" id="primary"]
+
 [node name="Instructions" type="Label"]
+theme = ExtResource("primary")
 anchors_preset = 10
 anchor_right = 1.0
 offset_left = 16.0

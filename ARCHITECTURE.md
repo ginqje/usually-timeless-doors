@@ -1,6 +1,6 @@
 # Usually Timeless Doors architecture
 
-The owner approved the Stage 0 foundation, Stage 1.1 movement, and Stage 1.2 interactions including the UI readability refinement. The owner manually reviewed and explicitly approved Stage 1.3. Stage 1.4 adds sprinting, jumping, slope traversal, and an environment-scoped recovery component. Introduce future components when an approved stage first needs them.
+The owner approved the Stage 0 foundation, Stage 1.1 movement, and Stage 1.2 interactions including the UI readability refinement. The owner manually reviewed and explicitly approved Stage 1.3. The owner manually playtested and explicitly approved Stage 1.4, with a visual observation about possible overlapping surfaces in its lab. Stage 2.1 adds a separate artistic prototype and typography comparison. Introduce future components when an approved stage first needs them.
 
 ## Project organization
 
@@ -100,10 +100,26 @@ Keep Compatibility as the baseline for lightweight, retro low-poly visuals. Use 
 
 ## Open decisions and current limits
 
-The bootstrap remains the default startup scene. The standalone movement, interaction and rendering scenes use temporary development geometry and UI. The artistic prototype is scheduled for Stage 2.1. Platform exports and renderer performance measurements remain open.
+The bootstrap remains the default startup scene. The standalone movement, interaction and rendering scenes use temporary development geometry and UI. The Stage 2.1 prototype can be run separately. It mounts an atrium and four authored study scenes in one ordinary walkable world, using a shared player and two atrium recovery markers. Covered thresholds select local lighting and fog profiles while preserving the display settings. Its typography sheet compares two licensed fonts on the outer canvas and pauses local gameplay while open. The architecture for future session navigation remains separate. Platform exports and renderer performance measurements remain open.
 
 Environment count and exact designs, real-time portal rendering, save systems, puzzle mechanics, distribution pricing, and project licensing remain open. Candidate weighting, the exact progression gates, what visit history survives the normal loop, and whether any environment state persists across revisits will be decided when the relevant systems and approved environments can be tested.
 
 ## Future release packaging
 
 Stage 11.1 will configure separate export packages for macOS, Windows, and Linux, each with an appropriate custom application icon. Stage 11.2 covers platform compatibility and independent playtesting. The remaining stages cover GitHub release presentation and downloads, itch.io and promotional materials, and publication of v1.0.0. Additional architectures and Steam Deck compatibility are future evaluations.
+
+## Stage 2.1 motion diagnosis and typography
+
+Run `tests/atrium_motion_capture.gd` graphically with an existing absolute output directory after `--`. Its 32 poses translate and rotate toward the same A-entrance return face. Replay the same path on both revisions. Native with quantization and fog is the control. Each other run changes one variable: 360p, quantization off, fog off, directional shadows off, or a 0.2 m near plane. The normal camera range is 0.05–110 m here. Inspect the center patch separately from moving silhouette and shadow edges.
+
+From the project directory on the Mac, run:
+
+```sh
+utd_frames=$(mktemp -d)
+/Applications/Godot.app/Contents/MacOS/Godot --path . --fixed-fps 60 --script res://tests/atrium_motion_capture.gd -- "$utd_frames"
+open "$utd_frames"
+```
+
+On the M4 baseline the center pixel alternated between the two material families 10 times at Native, 16 at 360p, and 10, 10, 10 and 12 times in the remaining conditions respectively. Classification uses the gap between the two observed red-channel ranges (threshold 120 of 255). After the geometry correction all six runs stayed on cream. Both competing surfaces were untextured. Neither mip selection nor shadows are needed for this reproduction. The experiment does not isolate every possible distant alias or legacy-scene artifact.
+
+Use `scenes/ui/primary_typography.tres` on UI roots and standalone labels. The scene-owned theme loads after font import and inherits existing per-control font sizes. The comparison sheet supplies explicit specimen overrides. Place all interface text on the window canvas.

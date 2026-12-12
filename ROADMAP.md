@@ -12,7 +12,7 @@ Work proceeds in order. Each new stage requires explicit project owner approval.
 - 1.1: First-person movement. Implemented, manually tested, and approved by the project owner.
 - 1.2: Camera, collisions, and interactions. Implemented, including the UI readability refinement. Manually tested and explicitly approved by the project owner.
 - 1.3: Retro rendering infrastructure. Shared resolution presets, nearest presentation, optional color effects and a development rendering lab implemented. Manually reviewed and explicitly approved by the project owner.
-- 1.4: Advanced movement and recovery. Implemented and awaiting owner playtest and approval.
+- 1.4: Advanced movement and recovery. Manually playtested and explicitly approved by the project owner. The owner observed flicker at overlapping surfaces in the development lab. The cause remains unconfirmed. See the geometry checklist in [ART_DIRECTION.md](ART_DIRECTION.md).
   - Exploration sprint without stamina, owner-approved grounded jumping, slope traversal, and support for customizable movement controls. Crouching requires explicit approval.
   - Deliberate manual recovery through a customizable input action and per-environment safe respawn points.
   - Automatic recovery outside safe bounds or after unintended prolonged falls, with configurable rules for intentional long falls and unusual spatial mechanics.
@@ -20,7 +20,7 @@ Work proceeds in order. Each new stage requires explicit project owner approval.
 
 ## Stage 2 — Visual identity
 
-- 2.1: Artistic visual prototype for the minimalist retro low-poly, surreal, psychedelic, and colorful direction. Evaluate Pixel Operator and VT323 for the retro typography.
+- 2.1: Artistic visual prototype for the minimalist retro low-poly, surreal, psychedelic, and colorful direction. Initial four studies manually reviewed. Revised A and B, refined C and D, adopted Pixel Operator, and corrected coplanar atrium entrance walls. Refinement awaits final owner approval.
 - 2.2: Opening wooden room.
 - 2.3: Memory question and impossible YES selection.
 

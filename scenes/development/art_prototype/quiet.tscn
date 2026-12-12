@@ -1,0 +1,147 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/art_prototype/materials/opal.tres" id="opal"]
+[ext_resource type="Material" path="res://assets/art_prototype/materials/iris.tres" id="iris"]
+
+[sub_resource type="StandardMaterial3D" id="field"]
+albedo_color = Color(0.537255, 0.717647, 0.619608, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="pearl"]
+albedo_color = Color(0.8941176, 0.8627451, 0.7843137, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="shadow"]
+albedo_color = Color(0.6627451, 0.6039216, 0.7176471, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="salmon"]
+albedo_color = Color(0.909804, 0.521569, 0.501961, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="mist"]
+albedo_color = Color(0.6941176, 0.6588235, 0.7333333, 1)
+roughness = 0.92
+
+[node name="QuietDream" type="Node3D"]
+
+[node name="Meadow" type="CSGBox3D" parent="."]
+position = Vector3(0, -0.4, -11)
+size = Vector3(23, 0.8, 22)
+material = SubResource("field")
+use_collision = true
+
+[node name="FarIsland" type="CSGBox3D" parent="."]
+position = Vector3(-10, -1.9, -36)
+size = Vector3(18, 0.9, 14)
+material = SubResource("mist")
+rotation = Vector3(0, 0.1396263, 0)
+
+[node name="RightIsland" type="CSGBox3D" parent="."]
+position = Vector3(15, -2, -35)
+size = Vector3(15, 0.9, 16)
+material = SubResource("shadow")
+rotation = Vector3(0, -0.2268928, 0)
+
+[node name="ThinHorizon" type="CSGBox3D" parent="."]
+position = Vector3(4, -4, -52)
+size = Vector3(31, 0.6, 5)
+material = SubResource("pearl")
+
+[node name="Sun" type="CSGCylinder3D" parent="."]
+position = Vector3(8, 7.6, -43)
+radius = 4.4
+height = 0.26
+sides = 26
+material = ExtResource("opal")
+smooth_faces = false
+rotation = Vector3(1.570796, 0, 0)
+
+[node name="WindowSill" type="CSGBox3D" parent="."]
+position = Vector3(-2.1, 0.64, -11.6)
+size = Vector3(7.6, 1.28, 1)
+material = SubResource("pearl")
+rotation = Vector3(0, -0.2094395, 0)
+use_collision = true
+
+[node name="Window" type="Node3D" parent="."]
+position = Vector3(-2.1, 0, -11.6)
+rotation = Vector3(0, -0.2094395, 0)
+
+[node name="JambLeft" type="CSGBox3D" parent="Window"]
+position = Vector3(-3.3, 3.2, 0)
+size = Vector3(0.55, 3.84, 0.68)
+material = SubResource("pearl")
+use_collision = true
+
+[node name="JambRight" type="CSGBox3D" parent="Window"]
+position = Vector3(3.3, 3.2, 0)
+size = Vector3(0.55, 3.84, 0.68)
+material = SubResource("pearl")
+use_collision = true
+
+[node name="Header" type="CSGBox3D" parent="Window"]
+position = Vector3(0, 5.355, 0)
+size = Vector3(7.15, 0.47, 0.68)
+material = SubResource("pearl")
+use_collision = true
+
+[node name="Mullion" type="CSGBox3D" parent="Window"]
+position = Vector3(1.8, 3.2, 0)
+size = Vector3(0.19, 3.84, 0.35)
+material = SubResource("salmon")
+use_collision = true
+
+[node name="Stone0" type="CSGCylinder3D" parent="."]
+position = Vector3(4.9, 0.37, -9.1)
+radius = 0.6215999999999999
+height = 0.74
+sides = 7
+material = SubResource("salmon")
+smooth_faces = false
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Stone1" type="CSGCylinder3D" parent="."]
+position = Vector3(6.2, 0.45, -13.9)
+radius = 0.756
+height = 0.9
+sides = 7
+material = SubResource("salmon")
+smooth_faces = false
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Stone2" type="CSGCylinder3D" parent="."]
+position = Vector3(-6.9, 0.275, -16.4)
+radius = 0.462
+height = 0.55
+sides = 7
+material = SubResource("salmon")
+smooth_faces = false
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="FloatingMarker" type="CSGCylinder3D" parent="."]
+position = Vector3(-9.2, 3, -18.4)
+radius = 0.45
+height = 1.25
+sides = 7
+material = ExtResource("iris")
+smooth_faces = false
+rotation = Vector3(0.3141593, 0, -0.296706)
+
+[node name="MarkerShadow" type="CSGBox3D" parent="."]
+position = Vector3(-9.2, 0.08, -18.4)
+size = Vector3(1.32, 0.16, 0.71)
+material = SubResource("shadow")
+rotation = Vector3(0, 0.3490659, 0)
+use_collision = true
+
+[node name="WindowSun" type="CSGCylinder3D" parent="."]
+position = Vector3(-4, 4, -18)
+rotation = Vector3(1.5708, 0, 0)
+radius = 1.22
+height = 0.18
+sides = 26
+material = ExtResource("opal")

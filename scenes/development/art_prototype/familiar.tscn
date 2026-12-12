@@ -1,0 +1,338 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="grass"]
+albedo_color = Color(0.231373, 0.588235, 0.435294, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="pole"]
+albedo_color = Color(0.282353, 0.203922, 0.282353, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="line"]
+albedo_color = Color(0.349020, 0.235294, 0.321569, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="cream"]
+albedo_color = Color(1.000000, 0.890196, 0.690196, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="pink"]
+albedo_color = Color(0.917647, 0.333333, 0.490196, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="stripe"]
+albedo_color = Color(0.439216, 0.247059, 0.513725, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="peg"]
+albedo_color = Color(0.913725, 0.709804, 0.274510, 1)
+roughness = 0.92
+
+[node name="FamiliarUnfamiliarity" type="Node3D"]
+
+[node name="Lawn" type="CSGBox3D" parent="."]
+position = Vector3(0, -0.32, -13)
+size = Vector3(19, 0.64, 26)
+material = SubResource("grass")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Line1" type="Node3D" parent="."]
+position = Vector3(-3.35, 0, -6)
+rotation = Vector3(0, 0.07, 0)
+
+[node name="Left" type="CSGCylinder3D" parent="Line1"]
+position = Vector3(-2.5, 1.6, 0)
+radius = 0.085
+height = 3.2
+sides = 24
+smooth_faces = false
+material = SubResource("pole")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Right" type="CSGCylinder3D" parent="Line1"]
+position = Vector3(2.5, 1.6, 0)
+radius = 0.085
+height = 3.2
+sides = 24
+smooth_faces = false
+material = SubResource("pole")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Cord" type="CSGBox3D" parent="Line1"]
+position = Vector3(0, 3.2, 0)
+size = Vector3(5, 0.055, 0.055)
+material = SubResource("line")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Linen0" type="CSGPolygon3D" parent="Line1"]
+position = Vector3(-0.95, 1.85, 0)
+rotation = Vector3(1.5708, 0, 0)
+polygon = PackedVector2Array(-1, 0, -0.36, 0.2, 0.32, -0.09, 1, 0.08, 1, 0.14, 0.32, -0.03, -0.36, 0.26, -1, 0.06)
+depth = 1.35
+material = SubResource("cream")
+use_collision = true
+
+[node name="Peg00" type="CSGBox3D" parent="Line1"]
+position = Vector3(-1.71, 3.265, 0.075)
+size = Vector3(0.11, 0.25, 0.16)
+material = SubResource("peg")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Peg01" type="CSGBox3D" parent="Line1"]
+position = Vector3(-0.19, 3.265, 0.075)
+size = Vector3(0.11, 0.25, 0.16)
+material = SubResource("peg")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Linen1" type="CSGPolygon3D" parent="Line1"]
+position = Vector3(1.15, 2.174, 0)
+rotation = Vector3(1.5708, 0, 0)
+polygon = PackedVector2Array(-0.65, 0, -0.234, 0.2, 0.208, -0.09, 0.65, 0.08, 0.65, 0.14, 0.208, -0.03, -0.234, 0.26, -0.65, 0.06)
+depth = 1.026
+material = SubResource("pink")
+use_collision = true
+
+[node name="Peg10" type="CSGBox3D" parent="Line1"]
+position = Vector3(0.656, 3.265, 0.075)
+size = Vector3(0.11, 0.25, 0.16)
+material = SubResource("peg")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Peg11" type="CSGBox3D" parent="Line1"]
+position = Vector3(1.644, 3.265, 0.075)
+size = Vector3(0.11, 0.25, 0.16)
+material = SubResource("peg")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Line2" type="Node3D" parent="."]
+position = Vector3(2, 0, -11)
+rotation = Vector3(0, -0.07, 0)
+
+[node name="Left" type="CSGCylinder3D" parent="Line2"]
+position = Vector3(-3.8, 2, 0)
+radius = 0.11000000000000001
+height = 4.0
+sides = 24
+smooth_faces = false
+material = SubResource("pole")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Right" type="CSGCylinder3D" parent="Line2"]
+position = Vector3(3.8, 2, 0)
+radius = 0.11000000000000001
+height = 4.0
+sides = 24
+smooth_faces = false
+material = SubResource("pole")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Cord" type="CSGBox3D" parent="Line2"]
+position = Vector3(0, 4, 0)
+size = Vector3(7.6, 0.055, 0.055)
+material = SubResource("line")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Linen0" type="CSGPolygon3D" parent="Line2"]
+position = Vector3(-1.444, 1.93, 0)
+rotation = Vector3(1.5708, 0, 0)
+polygon = PackedVector2Array(-1.52, 0, -0.5472, 0.23, 0.4864, -0.09, 1.52, 0.08, 1.52, 0.14, 0.4864, -0.03, -0.5472, 0.29, -1.52, 0.06)
+depth = 2.0700000000000003
+material = SubResource("pink")
+use_collision = true
+
+[node name="Peg00" type="CSGBox3D" parent="Line2"]
+position = Vector3(-2.5992, 4.065, 0.075)
+size = Vector3(0.11, 0.25, 0.16)
+material = SubResource("peg")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Peg01" type="CSGBox3D" parent="Line2"]
+position = Vector3(-0.2888, 4.065, 0.075)
+size = Vector3(0.11, 0.25, 0.16)
+material = SubResource("peg")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Linen1" type="CSGPolygon3D" parent="Line2"]
+position = Vector3(1.748, 2.4268, 0)
+rotation = Vector3(1.5708, 0, 0)
+polygon = PackedVector2Array(-0.988, 0, -0.35568, 0.23, 0.31616, -0.09, 0.988, 0.08, 0.988, 0.14, 0.31616, -0.03, -0.35568, 0.29, -0.988, 0.06)
+depth = 1.5732000000000002
+material = SubResource("stripe")
+use_collision = true
+
+[node name="Peg10" type="CSGBox3D" parent="Line2"]
+position = Vector3(0.99712, 4.065, 0.075)
+size = Vector3(0.11, 0.25, 0.16)
+material = SubResource("peg")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Peg11" type="CSGBox3D" parent="Line2"]
+position = Vector3(2.49888, 4.065, 0.075)
+size = Vector3(0.11, 0.25, 0.16)
+material = SubResource("peg")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Line3" type="Node3D" parent="."]
+position = Vector3(-1, 0, -17)
+rotation = Vector3(0, 0.07, 0)
+
+[node name="Left" type="CSGCylinder3D" parent="Line3"]
+position = Vector3(-6, 2.6, 0)
+radius = 0.135
+height = 5.2
+sides = 24
+smooth_faces = false
+material = SubResource("pole")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Right" type="CSGCylinder3D" parent="Line3"]
+position = Vector3(6, 2.6, 0)
+radius = 0.135
+height = 5.2
+sides = 24
+smooth_faces = false
+material = SubResource("pole")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Cord" type="CSGBox3D" parent="Line3"]
+position = Vector3(0, 5.2, 0)
+size = Vector3(12, 0.055, 0.055)
+material = SubResource("line")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Linen0" type="CSGPolygon3D" parent="Line3"]
+position = Vector3(-2.28, 2.41, 0)
+rotation = Vector3(1.5708, 0, 0)
+polygon = PackedVector2Array(-2.4, 0, -0.864, 0.26, 0.768, -0.09, 2.4, 0.08, 2.4, 0.14, 0.768, -0.03, -0.864, 0.32, -2.4, 0.06)
+depth = 2.79
+material = SubResource("stripe")
+use_collision = true
+
+[node name="Peg00" type="CSGBox3D" parent="Line3"]
+position = Vector3(-4.104, 5.265, 0.075)
+size = Vector3(0.11, 0.25, 0.16)
+material = SubResource("peg")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Peg01" type="CSGBox3D" parent="Line3"]
+position = Vector3(-0.456, 5.265, 0.075)
+size = Vector3(0.11, 0.25, 0.16)
+material = SubResource("peg")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Linen1" type="CSGPolygon3D" parent="Line3"]
+position = Vector3(2.76, 3.0796, 0)
+rotation = Vector3(1.5708, 0, 0)
+polygon = PackedVector2Array(-1.56, 0, -0.5616, 0.26, 0.4992, -0.09, 1.56, 0.08, 1.56, 0.14, 0.4992, -0.03, -0.5616, 0.32, -1.56, 0.06)
+depth = 2.1204
+material = SubResource("cream")
+use_collision = true
+
+[node name="Peg10" type="CSGBox3D" parent="Line3"]
+position = Vector3(1.5744, 5.265, 0.075)
+size = Vector3(0.11, 0.25, 0.16)
+material = SubResource("peg")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Peg11" type="CSGBox3D" parent="Line3"]
+position = Vector3(3.9456, 5.265, 0.075)
+size = Vector3(0.11, 0.25, 0.16)
+material = SubResource("peg")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Line4" type="Node3D" parent="."]
+position = Vector3(1, 0, -25)
+rotation = Vector3(0, -0.07, 0)
+
+[node name="Left" type="CSGCylinder3D" parent="Line4"]
+position = Vector3(-9, 3.8, 0)
+radius = 0.16000000000000003
+height = 7.6
+sides = 24
+smooth_faces = false
+material = SubResource("pole")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Right" type="CSGCylinder3D" parent="Line4"]
+position = Vector3(9, 3.8, 0)
+radius = 0.16000000000000003
+height = 7.6
+sides = 24
+smooth_faces = false
+material = SubResource("pole")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Cord" type="CSGBox3D" parent="Line4"]
+position = Vector3(0, 7.6, 0)
+size = Vector3(18, 0.055, 0.055)
+material = SubResource("line")
+rotation = Vector3(0, 0, 0)
+use_collision = false
+
+[node name="Linen0" type="CSGPolygon3D" parent="Line4"]
+position = Vector3(-3.42, 4.09, 0)
+rotation = Vector3(1.5708, 0, 0)
+polygon = PackedVector2Array(-3.6, 0, -1.296, 0.29, 1.152, -0.09, 3.6, 0.08, 3.6, 0.14, 1.152, -0.03, -1.296, 0.35, -3.6, 0.06)
+depth = 3.5100000000000002
+material = SubResource("cream")
+use_collision = true
+
+[node name="Peg00" type="CSGBox3D" parent="Line4"]
+position = Vector3(-6.156, 7.665, 0.075)
+size = Vector3(0.11, 0.25, 0.16)
+material = SubResource("peg")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Peg01" type="CSGBox3D" parent="Line4"]
+position = Vector3(-0.684, 7.665, 0.075)
+size = Vector3(0.11, 0.25, 0.16)
+material = SubResource("peg")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Linen1" type="CSGPolygon3D" parent="Line4"]
+position = Vector3(4.14, 4.9324, 0)
+rotation = Vector3(1.5708, 0, 0)
+polygon = PackedVector2Array(-2.34, 0, -0.8424, 0.29, 0.7488, -0.09, 2.34, 0.08, 2.34, 0.14, 0.7488, -0.03, -0.8424, 0.35, -2.34, 0.06)
+depth = 2.6676
+material = SubResource("pink")
+use_collision = true
+
+[node name="Peg10" type="CSGBox3D" parent="Line4"]
+position = Vector3(2.3616, 7.665, 0.075)
+size = Vector3(0.11, 0.25, 0.16)
+material = SubResource("peg")
+rotation = Vector3(0, 0, 0)
+use_collision = true
+
+[node name="Peg11" type="CSGBox3D" parent="Line4"]
+position = Vector3(5.9184, 7.665, 0.075)
+size = Vector3(0.11, 0.25, 0.16)
+material = SubResource("peg")
+rotation = Vector3(0, 0, 0)
+use_collision = true

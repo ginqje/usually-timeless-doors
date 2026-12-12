@@ -1,0 +1,383 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/art_prototype/materials/brass.tres" id="brass"]
+[ext_resource type="Material" path="res://assets/art_prototype/materials/opal.tres" id="opal"]
+
+[sub_resource type="StandardMaterial3D" id="basalt"]
+albedo_color = Color(0.2941176, 0.3254902, 0.3215686, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="lime"]
+albedo_color = Color(0.7647059, 0.7019608, 0.5568627, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="copper"]
+albedo_color = Color(0.4745098, 0.3725490, 0.3098039, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="soot"]
+albedo_color = Color(0.1882353, 0.2235294, 0.2156863, 1)
+roughness = 0.92
+
+[node name="Atrium" type="Node3D"]
+
+[node name="Floor" type="CSGBox3D" parent="."]
+position = Vector3(0, -0.28, 0)
+size = Vector3(14, 0.56, 14)
+material = SubResource("basalt")
+use_collision = true
+
+[node name="PassageA" type="Node3D" parent="."]
+rotation = Vector3(0, 0, 0)
+
+[node name="TunnelFloor" type="CSGBox3D" parent="PassageA"]
+position = Vector3(0, -0.28, -10)
+size = Vector3(4.6, 0.56, 6)
+material = SubResource("basalt")
+use_collision = true
+
+[node name="TunnelCeiling" type="CSGBox3D" parent="PassageA"]
+position = Vector3(0, 3.42, -10)
+size = Vector3(5, 0.64, 6)
+material = SubResource("copper")
+use_collision = true
+
+[node name="LeftTunnelWall" type="CSGBox3D" parent="PassageA"]
+position = Vector3(-2.43, 1.55, -10.25)
+size = Vector3(0.26, 3.1, 5.5)
+material = SubResource("soot")
+use_collision = true
+
+[node name="LeftScreen" type="CSGBox3D" parent="PassageA"]
+position = Vector3(-4.65, 1.94, -7.25)
+size = Vector3(4.7, 3.88, 0.5)
+material = SubResource("lime")
+use_collision = true
+
+[node name="LeftJamb" type="CSGBox3D" parent="PassageA"]
+position = Vector3(-2.46, 1.56, -6.73)
+size = Vector3(0.3, 3.12, 0.42)
+material = ExtResource("brass")
+use_collision = true
+
+[node name="RightTunnelWall" type="CSGBox3D" parent="PassageA"]
+position = Vector3(2.43, 1.55, -10.25)
+size = Vector3(0.26, 3.1, 5.5)
+material = SubResource("soot")
+use_collision = true
+
+[node name="RightScreen" type="CSGBox3D" parent="PassageA"]
+position = Vector3(4.65, 1.94, -7.25)
+size = Vector3(4.7, 3.88, 0.5)
+material = SubResource("lime")
+use_collision = true
+
+[node name="RightJamb" type="CSGBox3D" parent="PassageA"]
+position = Vector3(2.46, 1.56, -6.73)
+size = Vector3(0.3, 3.12, 0.42)
+material = ExtResource("brass")
+use_collision = true
+
+[node name="SignBand" type="CSGBox3D" parent="PassageA"]
+position = Vector3(0, 3.52, -6.96)
+size = Vector3(4.66, 0.8, 0.34)
+material = SubResource("soot")
+
+[node name="GalleryName" type="Label3D" parent="PassageA"]
+position = Vector3(0, 3.52, -6.78)
+rotation = Vector3(0, 0, 0)
+pixel_size = 0.009
+modulate = Color(0.9176471, 0.8745098, 0.7686275, 1)
+outline_size = 0
+font_size = 48
+text = "A   FAMILIAR UNFAMILIARITY"
+shaded = false
+
+[node name="TunnelLamp" type="CSGBox3D" parent="PassageA"]
+position = Vector3(0, 3.03, -9.5)
+size = Vector3(2, 0.14, 0.31)
+material = ExtResource("opal")
+
+[node name="PassageB" type="Node3D" parent="."]
+rotation = Vector3(0, -1.570796, 0)
+
+[node name="TunnelFloor" type="CSGBox3D" parent="PassageB"]
+position = Vector3(0, -0.28, -10)
+size = Vector3(4.6, 0.56, 6)
+material = SubResource("basalt")
+use_collision = true
+
+[node name="TunnelCeiling" type="CSGBox3D" parent="PassageB"]
+position = Vector3(0, 3.42, -10)
+size = Vector3(5, 0.64, 6)
+material = SubResource("copper")
+use_collision = true
+
+[node name="LeftTunnelWall" type="CSGBox3D" parent="PassageB"]
+position = Vector3(-2.43, 1.55, -10.25)
+size = Vector3(0.26, 3.1, 5.5)
+material = SubResource("soot")
+use_collision = true
+
+[node name="LeftScreen" type="CSGBox3D" parent="PassageB"]
+position = Vector3(-4.65, 1.94, -7.25)
+size = Vector3(4.7, 3.88, 0.5)
+material = SubResource("lime")
+use_collision = true
+
+[node name="LeftJamb" type="CSGBox3D" parent="PassageB"]
+position = Vector3(-2.46, 1.56, -6.73)
+size = Vector3(0.3, 3.12, 0.42)
+material = ExtResource("brass")
+use_collision = true
+
+[node name="RightTunnelWall" type="CSGBox3D" parent="PassageB"]
+position = Vector3(2.43, 1.55, -10.25)
+size = Vector3(0.26, 3.1, 5.5)
+material = SubResource("soot")
+use_collision = true
+
+[node name="RightScreen" type="CSGBox3D" parent="PassageB"]
+position = Vector3(4.65, 1.94, -7.25)
+size = Vector3(4.7, 3.88, 0.5)
+material = SubResource("lime")
+use_collision = true
+
+[node name="RightJamb" type="CSGBox3D" parent="PassageB"]
+position = Vector3(2.46, 1.56, -6.73)
+size = Vector3(0.3, 3.12, 0.42)
+material = ExtResource("brass")
+use_collision = true
+
+[node name="SignBand" type="CSGBox3D" parent="PassageB"]
+position = Vector3(0, 3.52, -6.96)
+size = Vector3(4.66, 0.8, 0.34)
+material = SubResource("soot")
+
+[node name="GalleryName" type="Label3D" parent="PassageB"]
+position = Vector3(0, 3.52, -6.78)
+rotation = Vector3(0, 0, 0)
+pixel_size = 0.009
+modulate = Color(0.9176471, 0.8745098, 0.7686275, 1)
+outline_size = 0
+font_size = 48
+text = "B   IMPOSSIBLE MONUMENT"
+shaded = false
+
+[node name="TunnelLamp" type="CSGBox3D" parent="PassageB"]
+position = Vector3(0, 3.03, -9.5)
+size = Vector3(2, 0.14, 0.31)
+material = ExtResource("opal")
+
+[node name="PassageC" type="Node3D" parent="."]
+rotation = Vector3(0, 3.141593, 0)
+
+[node name="TunnelFloor" type="CSGBox3D" parent="PassageC"]
+position = Vector3(0, -0.28, -10)
+size = Vector3(4.6, 0.56, 6)
+material = SubResource("basalt")
+use_collision = true
+
+[node name="TunnelCeiling" type="CSGBox3D" parent="PassageC"]
+position = Vector3(0, 3.42, -10)
+size = Vector3(5, 0.64, 6)
+material = SubResource("copper")
+use_collision = true
+
+[node name="LeftTunnelWall" type="CSGBox3D" parent="PassageC"]
+position = Vector3(-2.43, 1.55, -10.25)
+size = Vector3(0.26, 3.1, 5.5)
+material = SubResource("soot")
+use_collision = true
+
+[node name="LeftScreen" type="CSGBox3D" parent="PassageC"]
+position = Vector3(-4.65, 1.94, -7.25)
+size = Vector3(4.7, 3.88, 0.5)
+material = SubResource("lime")
+use_collision = true
+
+[node name="LeftJamb" type="CSGBox3D" parent="PassageC"]
+position = Vector3(-2.46, 1.56, -6.73)
+size = Vector3(0.3, 3.12, 0.42)
+material = ExtResource("brass")
+use_collision = true
+
+[node name="RightTunnelWall" type="CSGBox3D" parent="PassageC"]
+position = Vector3(2.43, 1.55, -10.25)
+size = Vector3(0.26, 3.1, 5.5)
+material = SubResource("soot")
+use_collision = true
+
+[node name="RightScreen" type="CSGBox3D" parent="PassageC"]
+position = Vector3(4.65, 1.94, -7.25)
+size = Vector3(4.7, 3.88, 0.5)
+material = SubResource("lime")
+use_collision = true
+
+[node name="RightJamb" type="CSGBox3D" parent="PassageC"]
+position = Vector3(2.46, 1.56, -6.73)
+size = Vector3(0.3, 3.12, 0.42)
+material = ExtResource("brass")
+use_collision = true
+
+[node name="SignBand" type="CSGBox3D" parent="PassageC"]
+position = Vector3(0, 3.52, -6.96)
+size = Vector3(4.66, 0.8, 0.34)
+material = SubResource("soot")
+
+[node name="GalleryName" type="Label3D" parent="PassageC"]
+position = Vector3(0, 3.52, -6.78)
+rotation = Vector3(0, 0, 0)
+pixel_size = 0.009
+modulate = Color(0.9176471, 0.8745098, 0.7686275, 1)
+outline_size = 0
+font_size = 48
+text = "C   QUIET DREAM"
+shaded = false
+
+[node name="TunnelLamp" type="CSGBox3D" parent="PassageC"]
+position = Vector3(0, 3.03, -9.5)
+size = Vector3(2, 0.14, 0.31)
+material = ExtResource("opal")
+
+[node name="PassageD" type="Node3D" parent="."]
+rotation = Vector3(0, 1.570796, 0)
+
+[node name="TunnelFloor" type="CSGBox3D" parent="PassageD"]
+position = Vector3(0, -0.28, -10)
+size = Vector3(4.6, 0.56, 6)
+material = SubResource("basalt")
+use_collision = true
+
+[node name="TunnelCeiling" type="CSGBox3D" parent="PassageD"]
+position = Vector3(0, 3.42, -10)
+size = Vector3(5, 0.64, 6)
+material = SubResource("copper")
+use_collision = true
+
+[node name="LeftTunnelWall" type="CSGBox3D" parent="PassageD"]
+position = Vector3(-2.43, 1.55, -10.25)
+size = Vector3(0.26, 3.1, 5.5)
+material = SubResource("soot")
+use_collision = true
+
+[node name="LeftScreen" type="CSGBox3D" parent="PassageD"]
+position = Vector3(-4.65, 1.94, -7.25)
+size = Vector3(4.7, 3.88, 0.5)
+material = SubResource("lime")
+use_collision = true
+
+[node name="LeftJamb" type="CSGBox3D" parent="PassageD"]
+position = Vector3(-2.46, 1.56, -6.73)
+size = Vector3(0.3, 3.12, 0.42)
+material = ExtResource("brass")
+use_collision = true
+
+[node name="RightTunnelWall" type="CSGBox3D" parent="PassageD"]
+position = Vector3(2.43, 1.55, -10.25)
+size = Vector3(0.26, 3.1, 5.5)
+material = SubResource("soot")
+use_collision = true
+
+[node name="RightScreen" type="CSGBox3D" parent="PassageD"]
+position = Vector3(4.65, 1.94, -7.25)
+size = Vector3(4.7, 3.88, 0.5)
+material = SubResource("lime")
+use_collision = true
+
+[node name="RightJamb" type="CSGBox3D" parent="PassageD"]
+position = Vector3(2.46, 1.56, -6.73)
+size = Vector3(0.3, 3.12, 0.42)
+material = ExtResource("brass")
+use_collision = true
+
+[node name="SignBand" type="CSGBox3D" parent="PassageD"]
+position = Vector3(0, 3.52, -6.96)
+size = Vector3(4.66, 0.8, 0.34)
+material = SubResource("soot")
+
+[node name="GalleryName" type="Label3D" parent="PassageD"]
+position = Vector3(0, 3.52, -6.78)
+rotation = Vector3(0, 0, 0)
+pixel_size = 0.009
+modulate = Color(0.9176471, 0.8745098, 0.7686275, 1)
+outline_size = 0
+font_size = 48
+text = "D   BROKEN LOGIC"
+shaded = false
+
+[node name="TunnelLamp" type="CSGBox3D" parent="PassageD"]
+position = Vector3(0, 3.03, -9.5)
+size = Vector3(2, 0.14, 0.31)
+material = ExtResource("opal")
+
+[node name="CeilingPost0" type="CSGBox3D" parent="."]
+position = Vector3(-4.75, 2.62, -4.75)
+size = Vector3(0.52, 5.24, 0.52)
+material = SubResource("copper")
+use_collision = true
+
+[node name="Cap0" type="CSGBox3D" parent="."]
+position = Vector3(-4.75, 5.43, -4.75)
+size = Vector3(0.95, 0.38, 0.95)
+material = ExtResource("brass")
+
+[node name="CeilingPost1" type="CSGBox3D" parent="."]
+position = Vector3(4.75, 2.62, -4.75)
+size = Vector3(0.52, 5.24, 0.52)
+material = SubResource("copper")
+use_collision = true
+
+[node name="Cap1" type="CSGBox3D" parent="."]
+position = Vector3(4.75, 5.43, -4.75)
+size = Vector3(0.95, 0.38, 0.95)
+material = ExtResource("brass")
+
+[node name="CeilingPost2" type="CSGBox3D" parent="."]
+position = Vector3(-4.75, 2.62, 4.75)
+size = Vector3(0.52, 5.24, 0.52)
+material = SubResource("copper")
+use_collision = true
+
+[node name="Cap2" type="CSGBox3D" parent="."]
+position = Vector3(-4.75, 5.43, 4.75)
+size = Vector3(0.95, 0.38, 0.95)
+material = ExtResource("brass")
+
+[node name="CeilingPost3" type="CSGBox3D" parent="."]
+position = Vector3(4.75, 2.62, 4.75)
+size = Vector3(0.52, 5.24, 0.52)
+material = SubResource("copper")
+use_collision = true
+
+[node name="Cap3" type="CSGBox3D" parent="."]
+position = Vector3(4.75, 5.43, 4.75)
+size = Vector3(0.95, 0.38, 0.95)
+material = ExtResource("brass")
+
+[node name="Cornice0" type="CSGBox3D" parent="."]
+position = Vector3(-4.75, 5.82, 0)
+size = Vector3(0.81, 0.4, 10.4)
+material = SubResource("copper")
+
+[node name="Cornice1" type="CSGBox3D" parent="."]
+position = Vector3(4.75, 5.82, 0)
+size = Vector3(0.81, 0.4, 10.4)
+material = SubResource("copper")
+
+[node name="CrossCornice0" type="CSGBox3D" parent="."]
+position = Vector3(0, 5.82, -4.75)
+size = Vector3(8.69, 0.4, 0.81)
+material = SubResource("copper")
+
+[node name="CrossCornice1" type="CSGBox3D" parent="."]
+position = Vector3(0, 5.82, 4.75)
+size = Vector3(8.69, 0.4, 0.81)
+material = SubResource("copper")
+
+[node name="AtriumPool" type="OmniLight3D" parent="."]
+position = Vector3(0, 4.8, 0)
+light_color = Color(1.0000000, 0.8941176, 0.7098039, 1)
+light_energy = 1.4
+omni_range = 12
+omni_attenuation = 1.1
