@@ -28,9 +28,11 @@ The owner approved Pixel Operator as the primary typeface. VT323 is retained for
 
 ### Opening wooden room
 
-The player awakens inside a strange, old, windowless wooden room with one door. Before the door opens, show “Do you remember anything?” with the answers “YES” and “NO”. The player may attempt to select YES, but the selection always returns to NO and YES can never be confirmed. Confirming NO opens the door. The game leaves the behavior unexplained.
+The player begins on an opaque dark gray screen. It reveals “Do you remember anything?” with the answers “YES” and “NO”. NO is the initial selection. Every YES attempt visibly returns to NO. The player must deliberately confirm NO after the rejection has finished. Keep this behavior unexplained on screen.
 
-Stage 2.2 implements the room itself. The empty, 4.0 × 5.0 × 2.8 m wooden interior has exactly one visible door. The player faces it on entry under warm ceiling light. The closed door has collision. The same room scene and facing marker can serve the initial arrival and eventual loop return.
+Confirming NO dismisses the question and gradually reveals the windowless wooden room. Movement, camera, interaction and recovery become available after the reveal. The door stays closed. Once the production door system is implemented, the player will approach the door and open it manually with the existing interaction action (E by default).
+
+The owner manually approved all ten Stage 2.2 acceptance criteria. The empty, 4.0 × 5.0 × 2.8 m wooden interior has exactly one visible door. The player faces it on entry under warm ceiling light. The closed door has collision. The same room scene and facing marker can serve the initial arrival and eventual loop return.
 
 ### Doors and exploration
 
@@ -44,7 +46,7 @@ A large corridor has many functioning doors along both sides. Ordinary doors the
 
 ### Normal ending
 
-A short transition leads to a black screen displaying “You will not remember this.” A white screen is an optional part of the transition. The player returns to the original wooden room and sees the memory question again. YES remains impossible to select, and confirming NO opens the door again. The player retains control and may continue indefinitely. The game stays in the experience without automatically returning to the main menu.
+A short transition leads to a black screen displaying “You will not remember this.” A white screen is an optional part of the transition. The player returns to the original wooden room and the session explicitly restarts the memory question on the opaque screen. Confirming NO reveals the room and makes the same manual door interaction available after the reveal. The player retains control and may continue indefinitely. The game stays in the experience without automatically returning to the main menu.
 
 ### Hidden ending
 

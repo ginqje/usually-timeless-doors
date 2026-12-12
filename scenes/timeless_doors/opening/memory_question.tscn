@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/timeless_doors/opening/memory_question.gd" id="question"]
+[ext_resource type="Theme" path="res://scenes/ui/primary_typography.tres" id="pixel"]
+
+[sub_resource type="StyleBoxEmpty" id="Empty"]
+
+[node name="MemoryQuestion" type="CanvasLayer"]
+layer = 20
+script = ExtResource("question")
+
+[node name="Screen" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("pixel")
+
+[node name="Shade" type="ColorRect" parent="Screen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.07843137, 0.07843137, 0.07843137, 1)
+
+[node name="Content" type="CenterContainer" parent="Screen"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Lines" type="VBoxContainer" parent="Screen/Content"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Question" type="Label" parent="Screen/Content/Lines"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.89411765, 0.89411765, 0.89411765, 1)
+text = "Do you remember anything?"
+horizontal_alignment = 1
+
+[node name="Answers" type="HBoxContainer" parent="Screen/Content/Lines"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="Yes" type="Button" parent="Screen/Content/Lines/Answers"]
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("Empty")
+theme_override_styles/hover = SubResource("Empty")
+theme_override_styles/pressed = SubResource("Empty")
+text = "YES"
+
+[node name="No" type="Button" parent="Screen/Content/Lines/Answers"]
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("Empty")
+theme_override_styles/hover = SubResource("Empty")
+theme_override_styles/pressed = SubResource("Empty")
+text = "NO"
+
+[node name="Underline" type="ColorRect" parent="Screen"]
+mouse_filter = 2
+color = Color(0.93333333, 0.93333333, 0.93333333, 0)

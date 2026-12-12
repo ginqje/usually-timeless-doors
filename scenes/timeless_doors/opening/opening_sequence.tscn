@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/timeless_doors/opening/opening_sequence.gd" id="opening"]
+[ext_resource type="PackedScene" path="res://scenes/timeless_doors/opening_room_preview.tscn" id="room"]
+[ext_resource type="PackedScene" path="res://scenes/timeless_doors/opening/memory_question.tscn" id="question"]
+
+[node name="OpeningSequence" type="Node"]
+script = ExtResource("opening")
+
+[node name="RoomPreview" parent="." instance=ExtResource("room")]
+
+[node name="MemoryQuestion" parent="." instance=ExtResource("question")]
+
+[connection signal="finished" from="MemoryQuestion" to="." method="_on_memory_finished"]

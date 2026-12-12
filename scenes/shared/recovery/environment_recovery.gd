@@ -36,6 +36,19 @@ func _exit_tree() -> void:
 		player.set_recovery_locked(false)
 
 
+func set_narrative_suspended(suspended: bool) -> void:
+	set_physics_process(not suspended)
+	if not suspended:
+		return
+	_cancel_manual_hold()
+	_fall_elapsed = 0.0
+	_automatic_armed = true
+	if is_recovering():
+		_reason = ""
+		player.set_recovery_locked(false)
+		fade_changed.emit(0.0)
+
+
 func is_recovering() -> bool:
 	return not _reason.is_empty()
 

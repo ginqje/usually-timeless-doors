@@ -21,8 +21,8 @@ Work proceeds in order. Each new stage requires explicit project owner approval.
 ## Stage 2 — Visual identity
 
 - 2.1: Complete and approved by the project owner. All four refined studies earned 8/10. Pixel Operator is approved, and the owner verified the entrance Z-fighting fix. The owner accepted the remaining localized flicker in the development-only prototype and closed standalone refinement. See the [production art direction](ART_DIRECTION.md).
-- 2.2: Opening wooden room implemented as a reusable production environment. Direct review scene available. Awaiting owner playtest and approval.
-- 2.3: Memory question and impossible YES selection. Awaiting explicit owner authorization.
+- 2.2: Opening wooden room implemented as a reusable production environment. The owner manually playtested and approved all ten acceptance criteria (10/10).
+- 2.3: Memory question, impossible YES selection, and reveal into the opening room implemented. Awaiting owner playtest and approval.
 
 ## Stage 3 — Door system
 

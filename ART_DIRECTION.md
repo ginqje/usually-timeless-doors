@@ -97,6 +97,12 @@ Two original 64 × 128 px wood textures use nearest sampling with mipmaps and co
 
 The single ceiling light uses `#FFE3BE` at energy 1.03 and range 6.6 m. Its diffuser uses unlit `#FFE7B5`. Ambient fill uses `#E8DAD2` at energy 0.38. The surface colors above are authored values. Review the lit and quantized result in Godot. The room disables distance fog locally.
 
+### First awareness
+
+The memory question precedes all views of the wooden room. Set the centered line “Do you remember anything?” and the two spaced options in Pixel Operator on the full-resolution canvas. The opaque background is `#141414`, the question `#E4E4E4`, the selected option and underline `#EEEEEE`, the unselected option `#777777`, and the YES hover accent `#AAAAAA`. The underline approaches YES, moves slightly past its center and returns to NO in 340 ms. The motion carries the refusal without changing the palette or adding explanatory text.
+
+The opening room art passed all ten Stage 2.2 owner acceptance criteria. Stage 2.3 reviewers can evaluate the pacing from the dark screen to the first playable view in the opening sequence.
+
 ### Production art review
 
 Review whether each environment has an identifiable silhouette and emotional tone, whether the different interiors feel like places within one game, and whether walking reveals new relationships in the composition. Confirm that each turn, threshold, and interaction is readable without revealing the exterior or giving away the overall layout. Review the primary font at title and prompt sizes in compact and Retina windows. Each production environment requires its own owner approval.

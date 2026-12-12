@@ -88,6 +88,18 @@ The door is closed and solid in this stage. The shared recovery hint uses Pixel 
 
 Stage 2.2 passed a clean import, script parsing, seven headless scene starts and all eight automated suites on the Apple M4 with Godot 4.7.2 Compatibility. The rendered review covered the door, handle, shell joins, fixture and corners along a scripted camera path at 360p and Native. The focused physics test used the shared player to sprint and jump into walls, the door and corners. The separate rendering suite verified the exact palette path on the GPU. Owner playtesting and Windows and Linux graphics checks remain pending.
 
+## Review the opening sequence
+
+1. In Godot's **FileSystem**, open `scenes/timeless_doors/opening/opening_sequence.tscn` and click **Run Current Scene**. Wait for the question to appear on the dark screen.
+2. Press **A** or **Left Arrow**, and click **YES**. Repeat a few times and try **Enter** during a rejection. The indicator should return to **NO** each time. Hover over the options to compare feedback.
+3. Press **D** or **Right Arrow**, then deliberately press **Enter** or **Space**. Clicking **NO** also confirms it. The question fades first, then the room appears. Try holding **W** or **Space** during the reveal. Movement should require fresh input after it finishes.
+4. Approach the closed door with **WASD**. Press **Esc** to release the pointer and left-click to recapture it. Hold **R** for two seconds to return to the room entry. The question only replays when you relaunch the review scene or when a future session explicitly restarts the opening.
+5. Try a small and a large window. **1–4** select 240p, 360p, 480p, and Native in the review host. The text stays at window resolution.
+
+Use the separate opening room preview for direct room inspection. The project-wide launch still starts the bootstrap. The door stays closed and solid until the future door system is integrated.
+
+Stage 2.3 passed a clean import, script parsing, eight scene startups and all nine headless suites on Godot 4.7.2. The Apple M4 Compatibility run used scripted keyboard and pointer events to check the rejection, reveal, and return to gameplay, including release and recapture of the pointer. The rendered question matched pixel for pixel at all four world presets. The review exercised window sizes from 420 × 280 up to 1920 × 1080. Owner playtesting and Windows and Linux graphics checks remain pending.
+
 ## Command-line validation
 
 Run these commands in Terminal on the development Mac.
@@ -117,10 +129,12 @@ utd_godot=/Applications/Godot.app/Contents/MacOS/Godot
 "$utd_godot" --headless --path . --script res://tests/artistic_prototype_test.gd
 "$utd_godot" --headless --path . --scene res://scenes/timeless_doors/opening_room_preview.tscn --quit-after 30
 "$utd_godot" --headless --path . --fixed-fps 60 --script res://tests/opening_room_test.gd
+"$utd_godot" --headless --path . --scene res://scenes/timeless_doors/opening/opening_sequence.tscn --quit-after 60
+"$utd_godot" --headless --path . --fixed-fps 60 --script res://tests/memory_question_test.gd
 git check-ignore -v .godot/editor/project_metadata.cfg
 ```
 
-These commands import the project, parse the scripts, start the bootstrap, development scenes and opening room preview, and run the automated tests. Each test prints `PASS` on success and exits nonzero on failure. Add `--fixed-fps 30` or `--fixed-fps 144` to the player test command to repeat it at different simulated render rates. The final command confirms that Git ignores Godot's editor cache. On Windows or Linux, use the same Godot arguments with the path to your installed Godot executable. [Godot command-line reference](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html)
+These commands import the project, parse the scripts, start the bootstrap, development scenes, and both opening reviews, and run the automated tests. Each test prints `PASS` on success and exits nonzero on failure. Add `--fixed-fps 30` or `--fixed-fps 144` to the player test command to repeat it at different simulated render rates. The final command confirms that Git ignores Godot's editor cache. On Windows or Linux, use the same Godot arguments with the path to your installed Godot executable. [Godot command-line reference](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html)
 
 To exercise the actual GPU, run the following in the same terminal. The test opens a window, compares output sizes and interaction behavior, checks the exact four-color result, and saves PNGs for inspection. Keep the game window in focus during the test.
 
@@ -130,6 +144,7 @@ utd_captures=$(mktemp -d)
 "$utd_godot" --path . --script res://tests/advanced_movement_test.gd -- "$utd_captures"
 "$utd_godot" --path . --fixed-fps 60 --script res://tests/artistic_prototype_test.gd -- "$utd_captures"
 "$utd_godot" --path . --fixed-fps 60 --script res://tests/opening_room_test.gd -- "$utd_captures"
+"$utd_godot" --path . --fixed-fps 60 --script res://tests/memory_question_test.gd -- "$utd_captures"
 open "$utd_captures"
 ```
 
@@ -150,8 +165,8 @@ The project uses Godot's **Compatibility** renderer (`gl_compatibility`). It sup
 - `scenes/shared/recovery/` contains the per-environment policy and screen overlay.
 - `scenes/development/advanced_movement_test.tscn` exercises sprinting, jumps, ramps, recovery, and the approved rendering defaults.
 - `scenes/development/artistic_prototype.tscn` assembles the four Stage 2.1 studies, with library assets under `assets/art_prototype/`.
-- `scenes/timeless_doors/` contains the production opening room and its direct review wrapper.
-- `tests/` contains the bootstrap, movement, interaction, development UI layout, retro rendering, advanced movement, artistic prototype, and opening room checks.
+- `scenes/timeless_doors/` contains the production opening room, its direct preview, and the opening sequence.
+- `tests/` contains the bootstrap, movement, interaction, development UI layout, retro rendering, advanced movement, artistic prototype, opening room, and memory question checks.
 - The root Markdown files hold the architecture, design, roadmap, development standards, and third-party notices.
 
 `main` starts from the approved Stage 0 foundation. Stage 1 work is on `utd-stage-1`. The owner approved Stage 1.2 and its readability refinement and manually reviewed and approved Stage 1.3. The owner manually playtested and explicitly approved Stage 1.4. The owner approved the refined Stage 2.1 artistic direction and Pixel Operator. The prototype remains a development reference. Production environments follow the [art direction and geometry standards](ART_DIRECTION.md).

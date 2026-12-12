@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 const SPRINT := &"sprint"
 const JUMP := &"jump"
+const MOVEMENT := [&"move_left", &"move_right", &"move_forward", &"move_backward"]
 const PITCH_LIMIT := deg_to_rad(89.0)
 
 @export_range(0.1, 12.0, 0.1, "or_greater", "suffix:m/s") var walking_speed := 3.5
@@ -22,6 +23,8 @@ const PITCH_LIMIT := deg_to_rad(89.0)
 			_camera.fov = value
 
 var _recovery_locked := false
+var _narrative_locked := false
+var _held_on_narrative_exit: Array[StringName] = []
 var _sprint_bindings: Dictionary[int, bool] = {}
 var _jump_requested := false
 
@@ -36,7 +39,10 @@ func _ready() -> void:
 	_camera.fov = camera_fov
 	_interaction_ray.add_exception(self)
 	get_window().focus_exited.connect(_release_mouse)
-	_capture_mouse()
+	if _narrative_locked:
+		_release_mouse()
+	else:
+		_capture_mouse()
 
 
 func _exit_tree() -> void:
@@ -44,6 +50,12 @@ func _exit_tree() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if _narrative_locked or event.is_echo():
+		return
+	for index in range(_held_on_narrative_exit.size() - 1, -1, -1):
+		var action := _held_on_narrative_exit[index]
+		if event.is_action_released(action) and not Input.is_action_pressed(action):
+			_held_on_narrative_exit.remove_at(index)
 	if event.is_action_pressed(JUMP) and is_gameplay_input_available():
 		_jump_requested = true
 	if not event.is_action(SPRINT):
@@ -66,6 +78,8 @@ func _input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _narrative_locked:
+		return
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		if event.is_action_pressed(&"ui_cancel"):
 			_release_mouse()
@@ -81,11 +95,16 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if _recovery_locked:
+	if _recovery_locked or _narrative_locked:
 		return
 
 	var grounded := is_on_floor()
-	var input := Input.get_vector(&"move_left", &"move_right", &"move_forward", &"move_backward")
+	for index in range(_held_on_narrative_exit.size() - 1, -1, -1):
+		if not Input.is_action_pressed(_held_on_narrative_exit[index]):
+			_held_on_narrative_exit.remove_at(index)
+	var input := Vector2.ZERO
+	if _held_on_narrative_exit.is_empty():
+		input = Input.get_vector(MOVEMENT[0], MOVEMENT[1], MOVEMENT[2], MOVEMENT[3])
 	var heading := global_rotation.y + _camera_rig.rotation.y
 	var direction := Vector3(input.x, 0.0, input.y).rotated(Vector3.UP, heading)
 	var speed := sprint_speed if not _sprint_bindings.is_empty() else walking_speed
@@ -110,7 +129,25 @@ func _physics_process(delta: float) -> void:
 
 
 func is_gameplay_input_available() -> bool:
-	return not _recovery_locked and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+	return not _recovery_locked and not _narrative_locked and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+
+
+func set_narrative_locked(locked: bool) -> void:
+	if _narrative_locked == locked:
+		return
+	_narrative_locked = locked
+	if not is_node_ready():
+		return
+	if locked:
+		_held_on_narrative_exit.clear()
+		velocity = Vector3.ZERO
+		_release_mouse()
+		return
+	for action: StringName in MOVEMENT:
+		if Input.is_action_pressed(action) and action not in _held_on_narrative_exit:
+			_held_on_narrative_exit.append(action)
+	if get_window().has_focus():
+		_capture_mouse()
 
 
 func set_recovery_locked(locked: bool) -> void:
