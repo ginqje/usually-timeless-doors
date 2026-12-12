@@ -16,19 +16,25 @@ Explore surreal, psychedelic spaces outside conventional time and space. Aim for
 
 Use minimalist retro 3D, low-poly geometric architecture, distinct palettes across spaces, impossible architecture, non-Euclidean spatial illusions, and deliberate lighting and composition. Movement and camera controls should feel smooth and responsive. The mood may be unsettling or fascinating without conventional horror being a requirement.
 
-The movement, interaction, and rendering labs are temporary development fixtures. Dreamcore is the central emotional reference. LSD: Dream Emulator informs bold color and unexpected relationships. Treat mathematical contradictions and domestic objects of unreliable scale as sources of spatial unease. Vary saturation between spaces. Early 3D games, including the PS1 era, inform the use of crisp pixels, geometric silhouettes, restrained effects, and carefully controlled lighting. Each environment can have its own palette. The final visual direction remains minimalist retro low-poly, surreal, psychedelic, colorful, and artistically distinctive. Stage 1.3 covers retro rendering infrastructure. Stage 2.1 studies the artistic visual direction. The provisional internal descriptor is Oneiric Retro Surrealism. Dreamcore nostalgia and tranquility coexist with psychological unease across familiar, monumental, and abstract spaces. See [ART_DIRECTION.md](ART_DIRECTION.md) for the approved direction and the experimental studies.
+The movement, interaction, and rendering labs are temporary development fixtures. Dreamcore is the central emotional reference. LSD: Dream Emulator informs bold color and unexpected relationships. Treat mathematical contradictions and domestic objects of unreliable scale as sources of spatial unease. Vary saturation between spaces. Early 3D games, including the PS1 era, inform the use of crisp pixels, geometric silhouettes, restrained effects, and carefully controlled lighting. Each environment can have its own palette. The final visual direction remains minimalist retro low-poly, surreal, psychedelic, colorful, and artistically distinctive. Stage 1.3 covers retro rendering infrastructure. The owner approved the artistic direction in Stage 2.1. The provisional internal descriptor is Oneiric Retro Surrealism. Dreamcore nostalgia and tranquility coexist with psychological unease across familiar, monumental, and abstract spaces. See [ART_DIRECTION.md](ART_DIRECTION.md) for the approved direction and the experimental studies.
 
 The approved rendering defaults are 360p internal world resolution, 32-level color quantization, and environment-specific distance fog enabled. Ordered dithering defaults off. The world and UI render independently. The hidden environment uses its dedicated exact-palette overrides.
 
-The owner selected Pixel Operator as the primary typeface. VT323 is retained for development comparison. Keep UI text readable at its own output resolution.
+The approved emotional principle is **“Everything feels beautiful. Nothing feels right.”**
+
+Every main-game environment is an enclosed space or a spatially self-contained interior. The player must never gain a reliable understanding of the exterior world, the overall structure, or the physical relationship between environments. Large interiors, apparent infinity, artificial nature, impossible architecture, and unreasonable object scales remain available.
+
+The owner approved Pixel Operator as the primary typeface. VT323 is retained for development comparison. Keep UI text readable at its own output resolution.
 
 ### Opening wooden room
 
 The player awakens inside a strange, old, windowless wooden room with one door. Before the door opens, show “Do you remember anything?” with the answers “YES” and “NO”. The player may attempt to select YES, but the selection always returns to NO and YES can never be confirmed. Confirming NO opens the door. The game leaves the behavior unexplained.
 
+Stage 2.2 implements the room itself. The empty, 4.0 × 5.0 × 2.8 m wooden interior has exactly one visible door. The player faces it on entry under warm ceiling light. The closed door has collision. The same room scene and facing marker can serve the initial arrival and eventual loop return.
+
 ### Doors and exploration
 
-Environments are individually designed and require project owner approval before implementation. Controlled randomness assigns door destinations. The network supports multiple doors in environments, unpredictable destinations, revisits, spatial contradictions, and non-linear exploration. A door need not return the player to the previous location. Hidden progression rules prevent excessive repetition and premature completion. Avoid a repeated sequence of searching each room for its sole exit.
+Each environment is individually handcrafted and requires project owner approval before implementation. The planned controlled randomness assigns door destinations. The network supports multiple doors in environments, unpredictable destinations, revisits, spatial contradictions, and non-linear exploration. A door need not return the player to the previous location. Hidden progression rules prevent excessive repetition and premature completion. Avoid a repeated sequence of searching each room for its sole exit.
 
 Use invisible teleportation, scene transitions, and spatial illusions to create impossible connections. Ordinary doors share a consistent appearance and color throughout the primary experience. An open doorway can initially show a completely black void.
 
@@ -87,7 +93,7 @@ The first release targets macOS, Windows, and Linux. Each supported platform's p
 
 ## Optional ideas
 
-- Candidate spaces include infinite staircases, landscapes filled with doors, upside-down rooms, surreal swimming pools, floating geometric architecture, repeating forests, and impossible interior and exterior spaces. These are preliminary concepts. Each environment requires approval before implementation.
+- Candidate interiors include apparently infinite staircases, interior landscapes filled with doors, upside-down rooms, surreal swimming pools, floating geometric architecture, and repeating artificial forests. These are preliminary concepts. Each environment requires approval before implementation.
 - Real-time portal rendering is a possible future enhancement. Black voids suffice for open doorways initially.
 - A white screen may be part of the normal ending transition.
 

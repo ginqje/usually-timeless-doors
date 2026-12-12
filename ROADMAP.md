@@ -20,9 +20,9 @@ Work proceeds in order. Each new stage requires explicit project owner approval.
 
 ## Stage 2 — Visual identity
 
-- 2.1: Artistic visual prototype for the minimalist retro low-poly, surreal, psychedelic, and colorful direction. Initial four studies manually reviewed. Revised A and B, refined C and D, adopted Pixel Operator, and corrected coplanar atrium entrance walls. Refinement awaits final owner approval.
-- 2.2: Opening wooden room.
-- 2.3: Memory question and impossible YES selection.
+- 2.1: Complete and approved by the project owner. All four refined studies earned 8/10. Pixel Operator is approved, and the owner verified the entrance Z-fighting fix. The owner accepted the remaining localized flicker in the development-only prototype and closed standalone refinement. See the [production art direction](ART_DIRECTION.md).
+- 2.2: Opening wooden room implemented as a reusable production environment. Direct review scene available. Awaiting owner playtest and approval.
+- 2.3: Memory question and impossible YES selection. Awaiting explicit owner authorization.
 
 ## Stage 3 — Door system
 

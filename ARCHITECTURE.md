@@ -1,6 +1,6 @@
 # Usually Timeless Doors architecture
 
-The owner approved the Stage 0 foundation, Stage 1.1 movement, and Stage 1.2 interactions including the UI readability refinement. The owner manually reviewed and explicitly approved Stage 1.3. The owner manually playtested and explicitly approved Stage 1.4, with a visual observation about possible overlapping surfaces in its lab. Stage 2.1 adds a separate artistic prototype and typography comparison. Introduce future components when an approved stage first needs them.
+The owner approved the Stage 0 foundation, Stage 1.1 movement, and Stage 1.2 interactions including the UI readability refinement. The owner manually reviewed and explicitly approved Stage 1.3. The owner manually playtested and explicitly approved Stage 1.4, with a visual observation about possible overlapping surfaces in its lab. The owner approved the refined Stage 2.1 artistic direction and Pixel Operator typography after playtesting the separate development prototype. Introduce future components when an approved stage first needs them.
 
 ## Project organization
 
@@ -80,7 +80,17 @@ Mount an `EnvironmentRecovery` under the active world and assign its player and 
 
 The `recover` InputMap action requires a two-second hold and captured gameplay input. A release or loss of gameplay input cancels it. The automatic rules independently check local vertical bounds and a continuous descending airborne interval of three seconds. An environment can change the bounds or threshold or turn either rule off. After an automatic attempt, recovery rearms once the player is grounded within the bounds. The overlay uses window-resolution canvas items, displays hold progress, and fades through black over about half a second. Movement and interaction pause during the fade. The component repositions the existing player in the same scene, so the session retains ownership of progression, door connections, visit history, and endings.
 
+## Opening room integration
+
+`scenes/timeless_doors/environments/opening_room.tscn` owns the shell, the single light, the closed door geometry and the environment recovery policy. Its `Recovery/Entry` marker serves both arrival and safe recovery. It is at local `(-0.36, 0.06, 1.55)` with yaw −8°, aimed toward the door. The room's vertical safety bounds are −1.0 to 3.5 m. Manual hold, fade and prolonged-fall recovery use the shared defaults of 2 s, 0.5 s and 3 s.
+
+`scenes/timeless_doors/opening_room_preview.tscn` is the direct review entry. It composes the room, shared player, retro viewport and full-resolution recovery overlay. It binds the player and overlay to the room's recovery policy. Its local profile starts at 360p with 32-level quantization on and dithering off. It disables distance fog for this compact interior. Keys 1–4 live on this review wrapper.
+
+The future session can mount the same room under its world host and place the existing player at the entry marker. The marker supplies only a pose. A session should own the distinction between the initial arrival and a loop return, input control while the memory UI is active, and when the authored door becomes available. The door's left-side `Door/Hinge` pivot carries the leaf, leaf collision, rails and handle. The frame stays on the room side of that boundary. Stage 2.2 uses static geometry and existing recovery signals.
+
 ## Future Timeless Doors routing
+
+Handcraft each environment as an enclosed or spatially self-contained interior. The session resolves authored door links and eligible randomized destinations independently of scene coordinates. Views and transitions must preserve uncertainty about the exterior, the overall structure, and how environments physically relate to one another.
 
 1. Give each environment, exit and arrival point a stable authored ID. A route identifies an environment and a named arrival marker, so a room can have many entry points and exits. Model arrivals and departures independently. Two ordinary doors need no reciprocal connection, and a route may revisit a room through a different marker.
 2. Let the Timeless Doors session resolve a traversal request. Fixed routes declare explicit destinations or ending events. For dynamic routes, filter an authored pool by hidden progression conditions, then choose among eligible destinations with a session-owned random generator. Use recent visits to reduce repetition, while keeping revisits possible. Make empty-pool behavior explicit and cover it with tests so a progression gate cannot strand the player. Supply a known seed in tests to reproduce a route selection.
@@ -100,7 +110,7 @@ Keep Compatibility as the baseline for lightweight, retro low-poly visuals. Use 
 
 ## Open decisions and current limits
 
-The bootstrap remains the default startup scene. The standalone movement, interaction and rendering scenes use temporary development geometry and UI. The Stage 2.1 prototype can be run separately. It mounts an atrium and four authored study scenes in one ordinary walkable world, using a shared player and two atrium recovery markers. Covered thresholds select local lighting and fog profiles while preserving the display settings. Its typography sheet compares two licensed fonts on the outer canvas and pauses local gameplay while open. The architecture for future session navigation remains separate. Platform exports and renderer performance measurements remain open.
+The bootstrap remains the default startup scene. The standalone movement, interaction and rendering scenes use temporary development geometry and UI. The Stage 2.1 prototype can be run separately as a development reference. Production uses its own authored environments. It mounts an atrium and four authored study scenes in one ordinary walkable world, using a shared player and two atrium recovery markers. Covered thresholds select local lighting and fog profiles while preserving the display settings. Its typography sheet compares two licensed fonts on the outer canvas and pauses local gameplay while open. The architecture for future session navigation remains separate. Platform exports and renderer performance measurements remain open.
 
 Environment count and exact designs, real-time portal rendering, save systems, puzzle mechanics, distribution pricing, and project licensing remain open. Candidate weighting, the exact progression gates, what visit history survives the normal loop, and whether any environment state persists across revisits will be decided when the relevant systems and approved environments can be tested.
 
@@ -120,6 +130,8 @@ utd_frames=$(mktemp -d)
 open "$utd_frames"
 ```
 
-On the M4 baseline the center pixel alternated between the two material families 10 times at Native, 16 at 360p, and 10, 10, 10 and 12 times in the remaining conditions respectively. Classification uses the gap between the two observed red-channel ranges (threshold 120 of 255). After the geometry correction all six runs stayed on cream. Both competing surfaces were untextured. Neither mip selection nor shadows are needed for this reproduction. The experiment does not isolate every possible distant alias or legacy-scene artifact.
+On the M4 baseline the center pixel alternated between the two material families 10 times at Native, 16 at 360p, and 10, 10, 10 and 12 times in the remaining conditions respectively. Classification uses the gap between the two observed red-channel ranges (threshold 120 of 255). After the geometry correction all six runs stayed on cream. Both competing surfaces were untextured. Neither mip selection nor shadows are needed for this reproduction. The owner confirmed the entrance fix during playtesting and accepted the other localized flicker in the prototype.
+
+For future owner-reported defects, use screenshots or recordings to identify the surface, camera path, and settings. Inspect actual gameplay while walking and turning. First distinguish overlapping coplanar faces from effects such as shadow or texture aliasing. Fix confirmed production defects at their root cause. If a defect reproduces in shared rendering, investigate and resolve it across the affected scenes. See the production checklist in [ART_DIRECTION.md](ART_DIRECTION.md).
 
 Use `scenes/ui/primary_typography.tres` on UI roots and standalone labels. The scene-owned theme loads after font import and inherits existing per-control font sizes. The comparison sheet supplies explicit specimen overrides. Place all interface text on the window canvas.

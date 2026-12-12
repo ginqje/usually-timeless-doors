@@ -10,6 +10,12 @@ Give each space a comforting rule the player can learn on arrival, then violate 
 
 Dreamcore is the emotional reference for nostalgia, familiar details, alienation, and dream logic. Move between intimate spaces and monumental silhouettes, and between recognizable architecture and abstraction. Each environment has its own palette. Balance flat surfaces with selective pixel textures. Favor subtle tension and uncertainty over sustained darkness, jump scares, gore, or sensory overload.
 
+### Production spaces
+
+Every Timeless Doors gameplay environment is an enclosed space or a spatially self-contained interior. The player can learn the layout of the current space. Views and door connections must keep the exterior world, the overall structure, and the physical relationships between environments unknowable.
+
+Large interiors can suggest apparent infinity through repetition, artificial horizons, or impossible architecture. Artificial nature and unreasonable object scales can make an interior feel open while preserving its spatial independence. Handcraft each environment individually. The planned controlled randomization governs door connections.
+
 ### Conceptual references
 
 - **LSD: Dream Emulator** informs the use of bold color relationships, early 3D imagery, abrupt visual transitions and unexpected relationships within a dream. Create original objects and compositions.
@@ -32,24 +38,33 @@ References are for observation and vocabulary. Author original geometry, texture
 ### Geometry review checklist
 
 - [ ] Adjacent visible faces meet at a clean edge. Inspect doorless openings, floor joins, trim, and ceiling joints from both sides and while moving across them.
-- [ ] Shared planes have one visible face. Implement patterns in a material or dedicated face. Give projecting details a meaningful physical thickness.
+- [ ] Prevent unintended coplanar geometry in every production environment. Shared planes have one visible face. Implement patterns in a material or dedicated face. Give projecting details a meaningful physical thickness.
 - [ ] Intentional intersections have a visible purpose. Check grazing views and several distances for flicker, cracks, stray slivers, or seams.
 - [ ] Walkable geometry matches its collider. Check corners, entries, jumping clearance, return paths, and near-wall camera views at the actual player scale.
 - [ ] Keep the near plane as far out as ordinary close-up traversal permits and the far plane within what the scene needs. Use fog and silhouette placement to control distance. Check shadow aliasing and texture sampling separately when diagnosing flicker.
-- [ ] Review a continuous walking and turning sequence at default settings, then cross-check on Native. A still image cannot establish that an intersection is stable.
+- [ ] Walk and turn through each production environment at default settings, then cross-check in Native. Review suspect surfaces from several angles and distances with the camera moving.
+- [ ] Use screenshots or recordings to investigate new owner-reported defects. Reproduce the issue at the reported settings when possible and correct the root cause of confirmed production defects.
 
 Stage 1.4 was manually playtested and explicitly approved. The owner saw overlapping surfaces appear to flicker in the development scene while moving. Z-fighting is a suspected cause. The exact cause remains unconfirmed. The checklist carries this observation forward to new environments.
 
 ### Reproduced atrium defect
 
-On the Stage 2.1 baseline, the cream screen and charcoal tunnel wall both supplied the vertical face at local x = ±2.3 m between z = −7.5 and −7.0 m. A moving camera revealed the two finishes trading visibility in this strip. End each screen where its tunnel side wall starts, and match the collision to that join. Check the same surface with nearest sampling in Native and 360p, then vary shadows, effects, and clipping independently. Preserve the approved settings for the acceptance pass. The original recording was deleted. Attribution of other reported flicker, including Stage 1.4, is open.
+On the Stage 2.1 baseline, the cream screen and charcoal tunnel wall both supplied the vertical face at local x = ±2.3 m between z = −7.5 and −7.0 m. A moving camera revealed the two finishes trading visibility in this strip. End each screen where its tunnel side wall starts, and match the collision to that join. Check the same surface with nearest sampling in Native and 360p, then vary shadows, effects, and clipping independently. Preserve the approved settings for the acceptance pass. The owner confirmed the entrance Z-fighting was resolved during the final playtest. The original recording was deleted. The cause of the Stage 1.4 lab flicker remains unconfirmed.
 
-## Owner playtest and revised studies
+## Stage 2.1 owner approval
 
-The owner rated the waiting annex **3/10** for relying on conventional liminal imagery, and the monument **3/10** for its distant, peaceful fantasy atmosphere. Retain familiar objects and inexplicable scale. The field earned **7/10** for its tranquility, and the tilted frames **8/10** for their geometric illogicality. Preserve those two compositions. The overall atmosphere is close, and final artistic approval is pending.
+The owner approved the refined artistic direction and Pixel Operator. The initial evaluation identified conventional liminal imagery in A and a distant fantasy atmosphere in B, both rated 3/10. The owner valued the unusual tranquility in C (7/10) and the geometric illogicality in D (8/10). The refined studies earned the following final ratings.
 
+| Study | Final rating |
+| --- | ---: |
+| A · Familiar Unfamiliarity | 8/10 |
+| B · Impossible Monument | 8/10 |
+| C · Quiet Dream | 8/10 |
+| D · Broken Logic | 8/10 |
 
-A small, warm comparison atrium joins four studies through ordinary walkable passages. The lamp in the atrium is the interaction sample. The atrium, study contents, and visual treatments below are experimental and await owner review.
+The owner accepted the remaining localized surface flicker and closed prototype-specific geometry work. The atrium and four studies are development references only. Investigate and resolve shared rendering defects if discovered. Production environments follow the geometry review checklist above.
+
+A small, warm comparison atrium joins the four studies through ordinary walkable passages. The lamp in the atrium is the interaction sample.
 
 | Study | Composition | Authored material colors | Light and air |
 | --- | --- | --- | --- |
@@ -65,6 +80,23 @@ Key-light pitch and yaw in degrees are `(-41, -31)` for the atrium, `(-56, -21)`
 
 Pixel Operator's proportional spacing gives the lowercase samples an open rhythm. VT323's fixed-width letters and narrower shapes read more like a terminal. The specimen uses matched visual sizes over a quiet dark field. Pixel Operator is the owner’s final primary selection.
 
-### Artistic acceptance
+## Production opening room
 
-Review whether each study has an identifiable silhouette and emotional tone, whether the differences feel like places within one game, and whether walking reveals new relationships in the composition. Confirm that each turn, threshold, and interaction is readable. Review the primary font at title and prompt sizes in compact and Retina windows. Technical checks establish that the prototype can be reviewed. The project owner decides whether the artistic direction is ready to guide future environments.
+The opening room starts with ordinary proportions and a familiar closed door. The empty floor, short ceiling, warm pool of light and absence of a window leave the player with a readable place and no sense of what surrounds it. The clear interior is 4.0 m wide, 5.0 m long and 2.8 m tall. The single door sits 0.21 m right of center in the far wall. The ceiling light hangs slightly left of center, so the brightest surface and the silhouette of the door draw the eye in the same direction without mirroring each other.
+
+| Surface | Authored base color | Treatment |
+| --- | --- | --- |
+| Walls | `#956D4E` | Matte upright plank courses with slight color variation and narrow seams. |
+| Floor | `#75543C` | Staggered plank ends running toward the door. |
+| Ceiling | `#634832` | Darker boards and one low-profile opal fixture. |
+| Door leaf and rails | `#AD8359`, `#97643D` | Upright leaf boards with two simple horizontal rails. |
+| Jambs and head | `#6E4A33` | Solid matte wooden frame around the leaf. |
+| Lever and hinges | `#A37E4C`, `#504038` | Muted brass lever and dark hinge pins. |
+
+Two original 64 × 128 px wood textures use nearest sampling with mipmaps and cover the visible planking. Board joints come from the material. Each shell surface reaches its neighbor at a clean edge, and the far wall is built in three sections around the door. The door frame, rails and hardware have physical depth. The wall and door panel colliders align with their main visible surfaces.
+
+The single ceiling light uses `#FFE3BE` at energy 1.03 and range 6.6 m. Its diffuser uses unlit `#FFE7B5`. Ambient fill uses `#E8DAD2` at energy 0.38. The surface colors above are authored values. Review the lit and quantized result in Godot. The room disables distance fog locally.
+
+### Production art review
+
+Review whether each environment has an identifiable silhouette and emotional tone, whether the different interiors feel like places within one game, and whether walking reveals new relationships in the composition. Confirm that each turn, threshold, and interaction is readable without revealing the exterior or giving away the overall layout. Review the primary font at title and prompt sizes in compact and Retina windows. Each production environment requires its own owner approval.

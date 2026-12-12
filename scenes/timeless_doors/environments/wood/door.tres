@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://scenes/timeless_doors/environments/wood/upright_planks.png" id="planks"]
+
+[resource]
+albedo_color = Color(0.678431, 0.513725, 0.349020, 1)
+albedo_texture = ExtResource("planks")
+roughness = 0.93
+texture_filter = 2
+uv1_scale = Vector3(0.65, 0.7, 1)
+uv1_triplanar = true
